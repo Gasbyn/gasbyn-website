@@ -80,7 +80,11 @@ async function loadHomeData() {
         const data = await response.json();
 
         if (youtubeSubscribers && data.youtube && data.youtube.subscribers != null) {
-            youtubeSubscribers.textContent = formatRoundedCount(data.youtube.subscribers);
+            const subs = Number(data.youtube.subscribers);
+            // Rozbité čtení (2 místo 2.4 tisíc) by po zaokrouhlení ukázalo 0+.
+            if (Number.isFinite(subs) && subs >= 100) {
+                youtubeSubscribers.textContent = formatRoundedCount(subs);
+            }
         }
 
         if (kickFollowers && data.kick && data.kick.followers != null) {
