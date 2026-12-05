@@ -87,7 +87,7 @@ async function loadHomeData() {
             }
         }
 
-        if (kickFollowers && data.kick && data.kick.followers != null) {
+        if (kickFollowers && data.kick && data.kick.followers != null && !window.kickFollowersFromApi) {
             kickFollowers.textContent = formatRoundedCount(data.kick.followers);
         }
 
@@ -158,9 +158,62 @@ async function loadOptimizerDownload() {
 }
 
 
+
+async function loadKickLive() {
+    const followersEl = document.getElementById("kickFollowers");
+    const liveBox = document.getElementById("kickLive");
+    const frame = document.getElementById("kickLiveFrame");
+    const titleEl = document.getElementById("kickLiveTitle");
+    if (!followersEl && !liveBox) {
+        return;
+    }
+
+    try {
+        const response = await fetch("https://kick.com/api/v2/channels/gasbyn", {
+            cache: "no-store",
+            headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) {
+            throw new Error("Kick unavailable");
+        }
+        const channel = await response.json();
+
+        if (followersEl && channel.followers_count != null) {
+            window.kickFollowersFromApi = true;
+            followersEl.textContent = formatRoundedCount(channel.followers_count);
+        }
+
+        const live = channel.livestream;
+        const isLive = !!live && live.is_live !== false;
+        if (!liveBox) {
+            return;
+        }
+        if (isLive) {
+            liveBox.hidden = false;
+            liveBox.classList.add("is-on");
+            if (titleEl) {
+                titleEl.textContent = live.session_title || "Stream běží";
+            }
+            if (frame && !frame.getAttribute("src")) {
+                frame.src = "https://player.kick.com/gasbyn";
+            }
+        } else {
+            liveBox.hidden = true;
+            liveBox.classList.remove("is-on");
+            if (frame) {
+                frame.removeAttribute("src");
+            }
+        }
+    } catch (error) {
+        // Kick API z prohlížeče nevyšlo, zůstane číslo z data.json.
+    }
+}
+
 loadHomeData();
+loadKickLive();
 loadOptimizerDownload();
 setInterval(loadHomeData, 6 * 60 * 60 * 1000);
+setInterval(loadKickLive, 5 * 60 * 1000);
 setInterval(loadOptimizerDownload, 6 * 60 * 60 * 1000);
 
 

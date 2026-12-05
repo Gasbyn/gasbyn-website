@@ -170,11 +170,34 @@ jobs:
                       or f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
                   }
 
-          # --- Kick followers ---
-          kick = get_ytdlp_json("https://kick.com/gasbyn")
-          if kick and kick.get("channel_follower_count") is not None:
-              data.setdefault("kick", {})["followers"] = int(kick["channel_follower_count"])
-              print(f"Kick yt-dlp -> {kick['channel_follower_count']}")
+          # --- Kick followers (official public API, yt-dlp only as fallback) ---
+          kick_followers = None
+          if requests:
+              try:
+                  kr = requests.get(
+                      "https://kick.com/api/v2/channels/gasbyn",
+                      headers={
+                          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                          "Accept": "application/json",
+                      },
+                      timeout=30,
+                  )
+                  kr.raise_for_status()
+                  payload = kr.json()
+                  if payload.get("followers_count") is not None:
+                      kick_followers = int(payload["followers_count"])
+                      print(f"Kick API followers -> {kick_followers}")
+                      live = payload.get("livestream")
+                      print(f"Kick live -> {bool(live) and (not isinstance(live, dict) or live.get('is_live') is not False)}")
+              except Exception as exc:
+                  print(f"Kick API failed: {exc}")
+          if kick_followers is None:
+              kick = get_ytdlp_json("https://kick.com/gasbyn")
+              if kick and kick.get("channel_follower_count") is not None:
+                  kick_followers = int(kick["channel_follower_count"])
+                  print(f"Kick yt-dlp -> {kick_followers}")
+          if kick_followers is not None and kick_followers >= 100:
+              data.setdefault("kick", {})["followers"] = kick_followers
           else:
               print("Kick count unavailable this run (kept previous value)")
 
