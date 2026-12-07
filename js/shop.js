@@ -23,7 +23,7 @@ const products = [
     {
         name: "Připomínka na SAC",
         description: "Gasbyn připomene na Streamu na SAC: Gasbyn59",
-        status: "Cena: 100 Granulek",
+        status: "Cena: 125 Granulek",
         image: "assets/images/SAC.png",
         code: "!buy SAC"
     },
@@ -31,7 +31,7 @@ const products = [
     {
         name: "Jedna rarita zbraní",
         description: "Gasbyn hraje jen s jednou raritou zbraní",
-        status: "Cena: 300 Granulek",
+        status: "Cena: 350 Granulek",
         image: "assets/images/Rarita.png",
         code: "!buy rarita [Sem dej tvoji Raritu]"
     },
