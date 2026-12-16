@@ -54,6 +54,48 @@ const commands = [
 },
 
 {
+    command: "!fill",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
+    command: "!hahaha",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
+    command: "!mavoabrex",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
+    command: "!smoulove",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
+    command: "!telefon",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
+    command: "!token",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
+    command: "!w",
+    category: "community",
+    description: "Příkaz vytvořený komunitou.",
+},
+
+{
     command: "!1v1",
     category: "games",
     description: "Pošle hráči kód na moji 1v1 mapu.",
@@ -90,6 +132,18 @@ const commands = [
 },
 
 {
+    command: "!pr",
+    category: "games",
+    description: "Ukáže Power Ranking (PR) ve Fortnite.",
+},
+
+{
+    command: "!zonewars",
+    category: "games",
+    description: "Pošle kód na Zone Wars mapu.",
+},
+
+{
     command: "!schedule",
     category: "stream",
     description: "Ukáže přibližný čas streamů.",
@@ -99,6 +153,12 @@ const commands = [
     command: "!sub",
     category: "support",
     description: "Pošle odkaz na zakoupení Suba.",
+},
+
+{
+    command: "!subvyhody",
+    category: "support",
+    description: "Ukáže výhody Suba na Kicku.",
 },
 
 {
@@ -117,6 +177,18 @@ const commands = [
     command: "!youtube",
     category: "social",
     description: "Pošle odkaz na YouTube kanál.",
+},
+
+{
+    command: "!instagram",
+    category: "social",
+    description: "Pošle odkaz na Instagram.",
+},
+
+{
+    command: "!kick",
+    category: "social",
+    description: "Pošle odkaz na Kick.",
 },
 
 {
@@ -156,6 +228,12 @@ const commands = [
 },
 
 {
+    command: "!top",
+    category: "stats",
+    description: "Ukáže top lidi podle watchtime a granulek.",
+},
+
+{
     command: "!xp",
     category: "stats",
     description: "Ukáže XP do dalšího levelu.",
@@ -174,9 +252,9 @@ const commands = [
 },
 
 {
-    command: "!music",
+    command: "!Playlist",
     category: "stream",
-    description: "Ukáže, jaká hudba právě hraje na streamu.",
+    description: "Ukáže playlist, který hraje na streamu.",
 },
 
 {
