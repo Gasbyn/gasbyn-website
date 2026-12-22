@@ -7,17 +7,17 @@
       "thumbnail": "https://i.ytimg.com/vi/eNty4C4Xt3Q/maxresdefault.jpg"
     },
     "updatedAt": "2026-12-22T13:53:36.220339+00:00",
-    "latestVideoUpdatedAt": "2026-12-22T13:14:54.303173+00:00"
+    "latestVideoUpdatedAt": "2026-12-22T22:39:30.004202+00:00"
   },
   "kick": {
     "followers": 1072,
     "updatedAt": "2026-12-22T13:53:36.220339+00:00"
   },
   "optimizer": {
-    "version": "v2.0.0.243",
-    "fileName": "GasbynOptimizer-Setup-2.0.0.243.exe",
-    "downloadUrl": "https://github.com/Gasbyn/GasbynOptimizer/releases/download/v2.0.0.243/GasbynOptimizer-Setup-2.0.0.243.exe",
-    "releaseUrl": "https://github.com/Gasbyn/GasbynOptimizer/releases/tag/v2.0.0.243",
-    "updatedAt": "2026-12-22T13:14:54.303173+00:00"
+    "version": "v2.0.0.247",
+    "fileName": "GasbynOptimizer-Setup-2.0.0.247.exe",
+    "downloadUrl": "https://github.com/Gasbyn/GasbynOptimizer/releases/download/v2.0.0.247/GasbynOptimizer-Setup-2.0.0.247.exe",
+    "releaseUrl": "https://github.com/Gasbyn/GasbynOptimizer/releases/tag/v2.0.0.247",
+    "updatedAt": "2026-12-22T22:39:30.004202+00:00"
   }
 }
