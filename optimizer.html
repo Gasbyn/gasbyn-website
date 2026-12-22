@@ -40,7 +40,7 @@
 <h1>Gasbyn Optimizer 2.0</h1>
 <a id="optimizerDownload"
    class="optimizer-download"
-   href="https://github.com/Gasbyn/GasbynOptimizer/releases/download/v2.0.b1.9/GasbynOptimizer-Setup-2.0.1.9.exe"
+   href="https://github.com/Gasbyn/GasbynOptimizer/releases/latest"
    rel="noopener noreferrer">
   <svg class="optimizer-download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path d="M12 3v10.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -49,6 +49,7 @@
   </svg>
   <span>Stáhnout</span>
 </a>
+<p id="optimizerVersion" class="optimizer-version" aria-live="polite"></p>
 <p class="optimizer-description">Program pro Windows, který zrychlí a uklidí tvůj počítač. Každou úpravu zapneš a vypneš jedním kliknutím a kdykoli ji vrátíš zpět. Žádné skripty, žádné hádání.</p>
 <div class="optimizer-badges">
 <span>Windows 10 & 11</span>
@@ -68,6 +69,8 @@
 <div class="optimizer-card reveal delay-3"><h3>Debloat</h3><p>Odstranění zbytečností z prohlížečů a aplikací, jako je Chrome, Brave, Edge, Spotify, Discord, Steam a Epic Games.</p></div>
 <div class="optimizer-card reveal delay-1"><h3>Soukromí</h3><p>Vypnutí telemetrie, reklam a sledování ve Windows. Méně dat odchází z tvého počítače.</p></div>
 <div class="optimizer-card reveal delay-2"><h3>Pokročilé</h3><p>Hlubší úpravy pro ty, kdo vědí, co dělají. Jsou označené jako experimentální a před zapnutím se zobrazí varování.</p></div>
+<div class="optimizer-card reveal delay-1"><h3>Náhled změn</h3><p>V pokročilém režimu uvidíš před zapnutím, co přesně se změní: klíče registru, služby, úlohy a příkazy.</p></div>
+<div class="optimizer-card reveal delay-2"><h3>Profil grafiky NVIDIA</h3><p>Přepínač Základní, Moderated a Maximum a samostatný profil pro Fortnite. Původní nastavení jde vrátit.</p></div>
 <div class="optimizer-card reveal delay-3"><h3>Sám se aktualizuje</h3><p>Při každém spuštění zkontroluje novou verzi a nainstaluje ji. Vždy máš aktuální optimalizace.</p></div>
 </div>
 </section>
@@ -81,11 +84,18 @@
 <li><strong>Kdykoli</strong> každou změnu vrátíš zpět, případně použiješ bod obnovení.</li>
 </ul>
 
+<h2>Proč tomu můžeš věřit</h2>
+<ul>
+<li><strong>Zdrojový kód je veřejný.</strong> Kdokoli si může projít, co program dělá, na <a href="https://github.com/Gasbyn/GasbynOptimizer" target="_blank" rel="noopener">GitHubu</a>.</li>
+<li><strong>Instalátor se sestavuje automaticky</strong> z tohoto kódu a u každé verze je kontrolní součet <a id="optimizerSums" href="https://github.com/Gasbyn/GasbynOptimizer/releases/latest" target="_blank" rel="noopener">SHA-256</a>.</li>
+<li><strong>Instalátor zatím není digitálně podepsaný</strong>, takže Windows může ukázat modré okno SmartScreen. Pokud jsi soubor stáhl z této stránky, pokračuj přes „Další informace“ a „Přesto spustit“.</li>
+</ul>
+
 <h2>Dobré vědět</h2>
 <ul>
 <li>Program mění nastavení Windows, proto vyžaduje práva správce.</li>
 <li>Pokročilé a experimentální optimalizace používáš na vlastní riziko. Při prvním spuštění odsouhlasíš podmínky použití.</li>
-<li>Aplikace nesbírá osobní údaje. Na internet sahá jen kvůli kontrole nové verze.</li>
+<li>Aplikace nesbírá osobní údaje. Na internet se připojuje kvůli aktualizacím programu a, když je použiješ, kvůli hledání ovladačů (Microsoft, NVIDIA, Gigabyte) a aktualizacím aplikací.</li>
 <li>Máš problém nebo nápad? Napiš nám na <a href="https://discord.gg/VC4xf9DQ7A" target="_blank" rel="noopener">Discord server</a> do <a href="https://discord.gg/N4TM66Ybgq" target="_blank" rel="noopener">chatu pro hlášení problémů</a>.</li>
 </ul>
 </section>

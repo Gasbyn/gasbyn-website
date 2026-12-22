@@ -127,7 +127,47 @@ async function loadHomeData() {
 
 
 const OPTIMIZER_FALLBACK_URL =
-    "https://github.com/Gasbyn/GasbynOptimizer/releases/download/v2.0.b1.9/GasbynOptimizer-Setup-2.0.1.9.exe";
+    "https://github.com/Gasbyn/GasbynOptimizer/releases/latest";
+
+// Nejnovější vydání přímo z GitHubu: tlačítko je aktuální hned po vydání nové verze.
+async function fetchLatestRelease() {
+    const response = await fetch("https://api.github.com/repos/Gasbyn/GasbynOptimizer/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store"
+    });
+    if (!response.ok) {
+        throw new Error("GitHub unavailable");
+    }
+    const release = await response.json();
+    const assets = release.assets || [];
+    const setup = assets.find(a => /setup.*\.exe$/i.test(a.name));
+    if (!setup) {
+        throw new Error("No installer");
+    }
+    const sums = assets.find(a => a.name === "SHA256SUMS.txt");
+    return {
+        version: release.tag_name,
+        downloadUrl: setup.browser_download_url,
+        size: setup.size,
+        sumsUrl: sums ? sums.browser_download_url : null
+    };
+}
+
+// Záloha, když GitHub API neodpoví (třeba při překročení limitu): data.json ze stejného webu.
+async function fetchStoredRelease() {
+    const response = await fetch("data.json?cache=" + Date.now(), {
+        cache: "no-store"
+    });
+    if (!response.ok) {
+        throw new Error("Data unavailable");
+    }
+    const data = await response.json();
+    const opt = data.optimizer || {};
+    if (!opt.downloadUrl) {
+        throw new Error("No stored release");
+    }
+    return opt;
+}
 
 async function loadOptimizerDownload() {
     const downloadBtn = document.getElementById("optimizerDownload");
@@ -135,25 +175,28 @@ async function loadOptimizerDownload() {
         return;
     }
 
+    let release = null;
     try {
-        const response = await fetch("data.json?cache=" + Date.now(), {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("Data unavailable");
-        }
-
-        const data = await response.json();
-        const opt = data.optimizer || {};
-
-        if (opt.downloadUrl) {
-            downloadBtn.href = opt.downloadUrl;
-        } else {
-            downloadBtn.href = OPTIMIZER_FALLBACK_URL;
-        }
+        release = await fetchLatestRelease();
     } catch (error) {
-        downloadBtn.href = OPTIMIZER_FALLBACK_URL;
+        try {
+            release = await fetchStoredRelease();
+        } catch (fallbackError) {
+            release = null;
+        }
+    }
+
+    downloadBtn.href = release ? release.downloadUrl : OPTIMIZER_FALLBACK_URL;
+
+    const version = document.getElementById("optimizerVersion");
+    if (version && release && release.version) {
+        const size = release.size ? " · " + Math.round(release.size / 1048576) + " MB" : "";
+        version.textContent = "Verze " + release.version.replace(/^v/, "") + size;
+    }
+
+    const sums = document.getElementById("optimizerSums");
+    if (sums && release && release.sumsUrl) {
+        sums.href = release.sumsUrl;
     }
 }
 
