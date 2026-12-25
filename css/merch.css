@@ -11,7 +11,6 @@
 }
 .gallery-stage {
   position: relative;
-  aspect-ratio: 2 / 3;
   border-radius: 18px;
   overflow: hidden;
   background: #bbb4af;
@@ -85,7 +84,9 @@
 .merch-size-fixed span { font-weight: 700; }
 .merch-size-fixed strong { grid-column: 2; grid-row: 1 / span 2; color: #ff9d00; font-size: 28px; }
 .merch-size-fixed small { color: #aaa; }
-.merch-stock { margin: 0 0 14px; padding: 11px 13px; border-radius: 10px; background: rgba(255,140,0,.09); border: 1px solid rgba(255,140,0,.28); color: #ccc; font-size: 14px; }\n.merch-stock strong { color: #ff9d00; font-size: 18px; margin-right: 5px; }\n.merch-qty { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.merch-stock { margin: 0 0 14px; padding: 11px 13px; border-radius: 10px; background: rgba(255,140,0,.09); border: 1px solid rgba(255,140,0,.28); color: #ccc; font-size: 14px; }
+.merch-stock strong { color: #ff9d00; font-size: 18px; margin-right: 5px; }
+.merch-qty { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
 .qty { display: flex; align-items: center; gap: 14px; }
 .qty button {
   font-family: inherit;
@@ -98,7 +99,8 @@
   font-size: 20px;
   cursor: pointer;
 }
-.qty output { min-width: 1.5em; text-align: center; }\n.qty button:disabled { opacity: .35; cursor: not-allowed; }
+.qty output { min-width: 1.5em; text-align: center; }
+.qty button:disabled { opacity: .35; cursor: not-allowed; }
 .merch-total { color: #bdbdbd; margin: 0 0 14px; }
 .merch-total strong { color: #fff; font-size: 24px; margin: 0 6px; }
 .merch-total span { font-size: 13px; }
