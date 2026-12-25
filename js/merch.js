@@ -1,6 +1,6 @@
 /* Merch: galerie, počet kusů a předvyplněná objednávka */
 (function () {
-  var PRICE = 480, SHIPPING = 89, MAIL = "gasbynspoluprace@seznam.cz";
+  var PRICE = 480, SHIPPING = 89, MAIL = "gasbynspoluprace@seznam.cz", STOCK = 9;
   var image = document.getElementById("gallery-image");
   var thumbs = Array.prototype.slice.call(document.querySelectorAll(".gallery-thumb"));
   var current = 0, qty = 1;
@@ -43,9 +43,13 @@
   function update() {
     document.getElementById("qty").textContent = qty;
     document.getElementById("total").textContent = (PRICE * qty + SHIPPING).toLocaleString("cs-CZ") + " Kč";
-    document.getElementById("order-mail").href = "mailto:" + MAIL +
-      "?subject=" + encodeURIComponent("Objednávka: tričko Gasbyn 1 (M, " + qty + " ks)") +
-      "&body=" + encodeURIComponent(message().replace(/\n/g, "\r\n"));
+    var subject = "Objednávka: tričko Gasbyn 1 (M, " + qty + " ks)";
+    var compose = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(MAIL) +
+      "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message());
+    document.getElementById("order-mail").href = compose;
+    document.getElementById("qty-minus").disabled = qty <= 1;
+    document.getElementById("qty-plus").disabled = qty >= STOCK;
+    document.getElementById("stock-count").textContent = STOCK;
   }
 
   document.getElementById("qty-minus").addEventListener("click", function () {
@@ -53,7 +57,7 @@
     update();
   });
   document.getElementById("qty-plus").addEventListener("click", function () {
-    qty = Math.min(10, qty + 1);
+    qty = Math.min(STOCK, qty + 1);
     update();
   });
 
