@@ -27,7 +27,8 @@ const products = [
         description: "Gasbyn ti daruje Suba přímo na streamu (můžeš vybrat, jestli sobě, nebo někomu jinému)",
         status: "Cena: 21 500 Granulek",
         image: "assets/images/sub.png",
-        code: "!buy sub"
+        code: "!buy sub",
+        locked: true
     },
     
     {
@@ -109,7 +110,7 @@ function displayProducts() {
 
     products.forEach(product => {
         const card = document.createElement("div");
-        card.className = "product-card";
+        card.className = product.locked ? "product-card is-locked" : "product-card";
 
         const position = product.imagePosition ? ` style="object-position:${product.imagePosition}"` : "";
         const image = `<img src="${product.image}" alt="${product.name}"${position}>`;
@@ -119,13 +120,16 @@ function displayProducts() {
                 ${product.link ? `<a href="${product.link}" aria-label="Otevřít stránku Merch">${image}</a>` : image}
             </div>
             <div class="product-content">
-                <span class="product-status">${product.status}</span>
+                <span class="product-status">${product.locked ? "🔒 Neaktivní" : product.status}</span>
                 <h2>${product.name}</h2>
                 <p>${product.description}</p>
+                ${product.locked ? `
+                <div class="product-command">Tuhle odměnu teď nejde koupit.</div>
+                <button class="locked-product" type="button" disabled>🔒 Zamčeno</button>` : `
                 <div class="product-command">Příkaz: ${product.code}</div>
                 <button class="copy-product" data-code="${product.code}">
                     ${COPY_ICON} Zkopírovat příkaz
-                </button>
+                </button>`}
             </div>
         `;
 

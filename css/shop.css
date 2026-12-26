@@ -251,3 +251,22 @@ word-break:break-word;
 display:block;
 height:100%;
 }
+
+/* ===== ZAMČENÁ ODMĚNA ===== */
+.product-card.is-locked { opacity:.6; cursor:not-allowed; }
+.product-card.is-locked:hover { transform:none !important; box-shadow:none !important; filter:none !important; }
+.product-card.is-locked::before { background:#666; box-shadow:none !important; }
+.product-card.is-locked::after { display:none; }
+.product-card.is-locked .product-image img { filter:grayscale(1) brightness(.6) !important; transform:none !important; }
+.product-card.is-locked .product-status { background:rgba(255,255,255,.08); color:#bbb; }
+.locked-product {
+width:100%;
+margin-top:auto;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#3a3a3a;
+color:#aaa;
+font:700 15px "Poppins",sans-serif;
+cursor:not-allowed;
+}
