@@ -5,6 +5,16 @@ const COPY_ICON = '<img class="btn-icon" src="assets/icons/copy.svg" alt="">';
 const products = [
 
     {
+        name: "Merch: Tričko Gasbyn 1",
+        description: "Oversized tričko GASBYN 59. Klikni na fotku a uvidíš všechny fotky a velikosti. Velikost a doručení domluvíme v soukromé zprávě.",
+        status: "Cena: 345 000 Granulek",
+        image: "assets/images/merch-model-front.webp",
+        imagePosition: "center 30%",
+        link: "merch.html",
+        code: "!buy merch"
+    },
+
+    {
         name: "200 V-Bucks Gift",
         description: "Dostaneš od Gasbyna 200 V-Bucks Gift ve Fortnite Shop",
         status: "Cena: 30 000 Granulek",
@@ -101,9 +111,12 @@ function displayProducts() {
         const card = document.createElement("div");
         card.className = "product-card";
 
+        const position = product.imagePosition ? ` style="object-position:${product.imagePosition}"` : "";
+        const image = `<img src="${product.image}" alt="${product.name}"${position}>`;
+
         card.innerHTML = `
             <div class="product-image">
-                <img src="${product.image}" alt="${product.name}">
+                ${product.link ? `<a href="${product.link}" aria-label="Otevřít stránku Merch">${image}</a>` : image}
             </div>
             <div class="product-content">
                 <span class="product-status">${product.status}</span>
