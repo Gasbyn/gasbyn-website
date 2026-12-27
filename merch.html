@@ -38,7 +38,7 @@
 
 <div class="shop-info">
 <strong class="shop-info-title"><img src="assets/icons/alert.svg" alt=""> Jak to funguje</strong>
-<p>Tohle není automatický e-shop. Tričko je dostupné pouze ve velikosti <b>M</b> (jinou velikost nelze zvolit). Zadej počet kusů a pošli mi <b>zprávu</b>. Pošlu ti číslo účtu a po připsání platby odešlu balík do tvé <b>Zásilkovny</b>.</p>
+<p>Tohle není automatický e-shop. Tričko je dostupné pouze ve velikosti <b>M</b> (jinou velikost nelze zvolit). Zadej počet kusů a vyplň <b>objednávkový formulář</b>. Pošlu ti číslo účtu a po připsání platby odešlu balík do tvé <b>Zásilkovny</b>.</p>
 </div>
 
 <section class="merch-product" aria-labelledby="product-title">
@@ -86,17 +86,55 @@
 
 <p class="merch-total">Celkem <strong id="total">569 Kč</strong> <span>včetně poštovného</span></p>
 
-<a class="copy-product" id="order-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gasbynspoluprace%40seznam.cz" target="_blank" rel="noopener noreferrer">Objednat e-mailem</a>
-<button class="merch-copy" type="button" id="order-copy">Zkopírovat zprávu pro Discord / Instagram</button>
+<details class="merch-order" id="merch-order">
+<summary>Vyplnit objednávku</summary>
+<div class="merch-order-inner">
+<p class="merch-form-intro">Vyplň kontaktní údaje a výdejní místo Zásilkovny. Objednávka se odešle přímo z webu – nemusíš otevírat Gmail ani jinou e-mailovou aplikaci.</p>
+<form id="merch-order-form">
+<input type="hidden" name="_subject" id="order-subject" value="Objednávka merch Gasbyn">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_url" value="https://gasbyn.github.io/gasbyn-website/merch.html">
+<input type="hidden" name="product" value="Oversized tričko GASBYN 59 – velikost M">
+<input type="hidden" name="quantity" id="order-quantity" value="1">
+<input type="hidden" name="unit_price" value="480 Kč">
+<input type="hidden" name="shipping" value="89 Kč">
+<input type="hidden" name="total" id="order-total" value="569 Kč">
+<input type="hidden" name="message" id="order-message" value="">
+<div class="merch-form-fields">
+<label for="order-name">Jméno a příjmení
+<input id="order-name" name="full_name" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+</label>
+<label for="order-email">E-mail
+<input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+</label>
+<label for="order-phone">Telefon
+<input id="order-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+</label>
+<label class="merch-field-wide" for="order-pickup">Výdejní místo Zásilkovny (název a město / adresa)
+<textarea id="order-pickup" name="pickup_point" rows="3" maxlength="300" placeholder="Např. Zásilkovna – název pobočky, město" required></textarea>
+</label>
+</div>
+<label class="merch-consent">
+<input type="checkbox" name="privacy_consent" value="Potvrzeno" required>
+<span>Souhlasím s použitím uvedených údajů pro vyřízení objednávky a doručení. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Ochrana soukromí</a>.</span>
+</label>
+<p class="merch-form-footnote">Odeslání formuláře není potvrzením platby. Nejdřív ti potvrdím objednávku a pošlu platební údaje.</p>
+<p class="merch-order-status" id="order-status" role="status" aria-live="polite" hidden></p>
+<button class="copy-product merch-submit" type="submit" id="order-submit">Odeslat objednávku</button>
+</form>
+</div>
+</details>
+<button class="merch-copy" type="button" id="order-copy">Zkopírovat údaje pro Discord / Instagram</button>
+<p class="merch-copy-hint">Když formulář nebude fungovat, můžeš objednávku poslat také ručně přes Discord nebo Instagram.</p>
 </div>
 </section>
 
 <section class="merch-section" id="objednat">
 <h2>Jak objednat</h2>
 <div class="merch-steps">
-<div class="product-card"><div class="product-content"><span class="product-status">1. Zadej počet kusů</span><p>Zvol počet kusů a klikni na objednávku. Zpráva se předvyplní s pevnou velikostí M.</p></div></div>
-<div class="product-card"><div class="product-content"><span class="product-status">2. Doplň údaje</span><p>Jméno, telefon, e-mail a přesnou adresu nejbližší Zásilkovny.</p></div></div>
-<div class="product-card"><div class="product-content"><span class="product-status">3. Zaplať</span><p>Pošlu ti číslo účtu. Jakmile platba dorazí, balík odesílám.</p></div></div>
+<div class="product-card"><div class="product-content"><span class="product-status">1. Zadej počet kusů</span><p>Zvol počet kusů. Velikost je pevně nastavená na M.</p></div></div>
+<div class="product-card"><div class="product-content"><span class="product-status">2. Doplň údaje</span><p>Vyplň jméno, telefon, e-mail a výdejní místo Zásilkovny.</p></div></div>
+<div class="product-card"><div class="product-content"><span class="product-status">3. Zaplať</span><p>Po odeslání ti potvrdím objednávku a pošlu platební údaje. Balík odešlu po připsání platby.</p></div></div>
 </div>
 <p class="merch-contacts">E-mail <a href="mailto:gasbynspoluprace@seznam.cz">gasbynspoluprace@seznam.cz</a> · Discord <b>@gasbyn</b> · <a href="https://www.instagram.com/gasbyn59/" target="_blank" rel="noopener noreferrer">Instagram @gasbyn59</a></p>
 </section>
