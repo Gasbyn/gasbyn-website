@@ -148,6 +148,9 @@
       orderSubmit.textContent = "Odesílám objednávku…";
       orderStatus.hidden = true;
 
+      // Prepare the full international phone number before serializing the form.
+      fullPhone();
+
       var replyToField = document.getElementById("order-replyto");
       if (replyToField) replyToField.value = fieldValue("order-email");
 
