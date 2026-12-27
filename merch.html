@@ -38,7 +38,7 @@
 
 <div class="shop-info">
 <strong class="shop-info-title"><img src="assets/icons/alert.svg" alt=""> Jak to funguje</strong>
-<p>Tohle není automatický e-shop. Tričko je dostupné pouze ve velikosti <b>M</b> (jinou velikost nelze zvolit). Zadej počet kusů a vyplň <b>objednávkový formulář</b>. Pošlu ti číslo účtu a po připsání platby odešlu balík do tvé <b>Zásilkovny</b>.</p>
+<p>Objednávka probíhá osobně přes e-mail, nejde o automatický e-shop. Tričko je dostupné pouze ve velikosti <b>M</b>. Po odeslání formuláře ti odpovím na zadaný e-mail, potvrdím dostupnost a pošlu platební údaje pro bankovní převod. <b>Platbu posílej až po mém potvrzení a obdržení platebních údajů.</b> Zásilku odešlu až po připsání platby a následně ti pošlu potvrzení o odeslání a údaje ke sledování zásilky.</p>
 </div>
 
 <section class="merch-product" aria-labelledby="product-title">
@@ -89,20 +89,21 @@
 <details class="merch-order" id="merch-order">
 <summary>Vyplnit objednávku</summary>
 <div class="merch-order-inner">
-<p class="merch-form-intro">Vyplň kontaktní údaje a výdejní místo Zásilkovny. Objednávka se odešle přímo z webu – nemusíš otevírat Gmail ani jinou e-mailovou aplikaci.</p>
+<p class="merch-form-intro">Vyplň kontaktní údaje a výdejní místo Zásilkovny. Po odeslání ti přijde potvrzení do e-mailové schránky od formulářové služby. Na tento e-mail ti následně osobně odpovím s potvrzením objednávky a platebními údaji.</p>
 <form id="merch-order-form">
 <input type="hidden" name="_subject" id="order-subject" value="Objednávka merch Gasbyn">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_url" value="https://gasbyn.github.io/gasbyn-website/merch.html">
-<input type="hidden" name="product" value="Oversized tričko GASBYN 59 – velikost M">
-<input type="hidden" name="quantity" id="order-quantity" value="1">
-<input type="hidden" name="unit_price" value="480 Kč">
-<input type="hidden" name="shipping" value="89 Kč">
-<input type="hidden" name="total" id="order-total" value="569 Kč">
-<input type="hidden" name="message" id="order-message" value="">
+<input type="hidden" name="_replyto" id="order-replyto" value="">
+<input type="hidden" name="Produkt" value="Oversized tričko GASBYN 59">
+<input type="hidden" name="Velikost" value="M">
+<input type="hidden" name="Počet kusů" id="order-quantity" value="1">
+<input type="hidden" name="Cena za kus" value="480 Kč">
+<input type="hidden" name="Poštovné" value="89 Kč">
+<input type="hidden" name="Celkem" id="order-total" value="569 Kč">
 <div class="merch-form-fields">
 <label for="order-name">Jméno a příjmení
-<input id="order-name" name="full_name" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+<input id="order-name" name="Jméno a příjmení" type="text" autocomplete="name" minlength="2" maxlength="100" required>
 </label>
 <label for="order-email">E-mail
 <input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required>
@@ -124,14 +125,14 @@
 </div>
 </div>
 <label class="merch-field-wide" for="order-pickup">Výdejní místo Zásilkovny (název a město / adresa)
-<textarea id="order-pickup" name="pickup_point" rows="3" maxlength="300" placeholder="Např. Zásilkovna – název pobočky, město" required></textarea>
+<textarea id="order-pickup" name="Výdejní místo Zásilkovny" rows="3" maxlength="300" placeholder="Např. Zásilkovna – název pobočky, město" required></textarea>
 </label>
 </div>
 <label class="merch-consent">
-<input type="checkbox" name="privacy_notice_acknowledged" value="Potvrzeno" required>
+<input type="checkbox" name="Potvrzení o seznámení s ochranou soukromí" value="Potvrzeno" required>
 <span>Potvrzuji, že jsem se seznámil/a s informacemi o zpracování údajů v zásadách ochrany soukromí. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Ochrana soukromí</a>.</span>
 </label>
-<p class="merch-form-footnote">Odeslání formuláře není potvrzením platby. Nejdřív ti potvrdím objednávku a pošlu platební údaje.</p>
+<p class="merch-form-footnote"><b>Důležité:</b> Samotným odesláním formuláře ještě nevzniká potvrzení objednávky ani pokyn k platbě. Vyčkej na mou odpověď s potvrzením dostupnosti a platebními údaji. Zásilku odešlu až po připsání platby na účet.</p>
 <p class="merch-order-status" id="order-status" role="status" aria-live="polite" hidden></p>
 <button class="copy-product merch-submit" type="submit" id="order-submit">Odeslat objednávku</button>
 </form>
@@ -156,9 +157,9 @@
 <section class="merch-section" id="objednat">
 <h2>Jak objednat</h2>
 <div class="merch-steps">
-<div class="product-card"><div class="product-content"><span class="product-status">1. Zadej počet kusů</span><p>Zvol počet kusů. Velikost je pevně nastavená na M.</p></div></div>
-<div class="product-card"><div class="product-content"><span class="product-status">2. Doplň údaje</span><p>Vyplň jméno, telefon, e-mail a výdejní místo Zásilkovny.</p></div></div>
-<div class="product-card"><div class="product-content"><span class="product-status">3. Zaplať</span><p>Po odeslání ti potvrdím objednávku a pošlu platební údaje. Balík odešlu po připsání platby.</p></div></div>
+<div class="product-card"><div class="product-content"><span class="product-status">1. Odešli objednávku</span><p>Vyber počet kusů a vyplň kontaktní údaje včetně výdejního místa Zásilkovny.</p></div></div>
+<div class="product-card"><div class="product-content"><span class="product-status">2. Počkej na potvrzení</span><p>Odpovím ti na e-mail, ověřím dostupnost a pošlu platební údaje pro bankovní převod. Neplať před obdržením mého potvrzení.</p></div></div>
+<div class="product-card"><div class="product-content"><span class="product-status">3. Platba a odeslání</span><p>Po připsání platby balík předám Zásilkovně. Následně ti pošlu potvrzení o odeslání a údaje ke sledování zásilky.</p></div></div>
 </div>
 <p class="merch-contacts">E-mail <a href="mailto:gasbynspoluprace@seznam.cz">gasbynspoluprace@seznam.cz</a> · Discord <b>@gasbyn</b> · <a href="https://www.instagram.com/gasbyn59/" target="_blank" rel="noopener noreferrer">Instagram @gasbyn59</a></p>
 </section>
