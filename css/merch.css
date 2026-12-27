@@ -195,7 +195,9 @@
   outline:none;
   background:#101010;
   color:#fff;
-  font:500 14px inherit;
+  font:inherit;
+  font-size:14px;
+  font-weight:500;
 }
 .merch-form-fields input:focus, .merch-form-fields textarea:focus {
   border-color:#ff9d00;
