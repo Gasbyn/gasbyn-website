@@ -171,9 +171,11 @@ function showPhoto(index) {
     });
 }
 
-function openProduct(product) {
+function openProduct(product, ratio) {
     photos = product.images || [product.image];
+    modal.style.setProperty("--ratio", ratio || 1);
     const many = photos.length > 1;
+    modal.classList.toggle("has-thumbs", many);
     const rules = (product.rules || []).concat(COMMON_RULES);
 
     modal.innerHTML = `
@@ -181,7 +183,7 @@ function openProduct(product) {
         <div class="modal-body">
             <div class="modal-gallery">
                 <div class="modal-stage">
-                    <img class="modal-photo" src="${photos[0]}" alt="${product.name}">
+                    <img class="modal-photo" alt="${product.name}">
                     ${many ? `
                     <button class="modal-arrow modal-prev" type="button" aria-label="Předchozí fotka">‹</button>
                     <button class="modal-arrow modal-next" type="button" aria-label="Další fotka">›</button>` : ""}
@@ -207,6 +209,10 @@ function openProduct(product) {
         </div>
     `;
 
+    const photo = modal.querySelector(".modal-photo");
+    // okno se velikostně přizpůsobí poměru stran fotky
+    photo.onload = () => modal.style.setProperty("--ratio", photo.naturalWidth / photo.naturalHeight);
+    photo.src = photos[0];
     if (many) showPhoto(0);
     modal.showModal();
     modal.scrollTop = 0;
@@ -219,7 +225,9 @@ modal.addEventListener("close", () => document.documentElement.classList.remove(
 
 shopGrid.addEventListener("click", (event) => {
     const card = event.target.closest(".product-card");
-    if (card) openProduct(products[card.dataset.index]);
+    if (!card) return;
+    const image = card.querySelector(".product-image img");
+    openProduct(products[card.dataset.index], image.naturalWidth / image.naturalHeight || 1);
 });
 
 modal.addEventListener("click", async (event) => {

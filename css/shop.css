@@ -387,3 +387,54 @@ font-size:14px;
 .modal-stage { max-height:55vh; }
 .modal-info { padding-top:0; }
 }
+
+/* velikost okna podle fotky */
+.shop-modal {
+--ratio:1;
+--photo-w:min(460px, calc(68vh * var(--ratio)));
+width:fit-content;
+max-width:calc(100% - 40px);
+}
+.modal-body {
+grid-template-columns:var(--photo-w) minmax(0, 370px);
+align-items:center;
+}
+.modal-stage { aspect-ratio:var(--ratio); max-height:none; }
+.modal-photo { object-fit:cover; transition:transform .75s cubic-bezier(.22,1,.36,1), filter .65s ease; }
+.modal-info { padding-top:26px; padding-bottom:4px; }
+
+/* animace po najetí myší */
+.shop-modal {
+transition:transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s ease, border-color .5s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+.shop-modal:hover {
+transform:translateY(-6px) scale(1.025);
+border-color:rgba(255,140,0,.55);
+box-shadow:0 26px 70px rgba(255,140,0,.25);
+}
+.modal-stage:hover .modal-photo { transform:scale(1.07); filter:brightness(1.06); }
+}
+@media (max-width:700px) {
+.shop-modal { width:min(460px, calc(100% - 24px)); }
+.modal-body { grid-template-columns:minmax(0,1fr); }
+.modal-gallery { width:100%; max-width:calc(55vh * var(--ratio)); margin:0 auto; }
+.modal-info { padding-top:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+.shop-modal, .modal-photo { transition:none; animation:none; transform:none !important; }
+}
+
+.shop-modal { width:min(calc(var(--photo-w) + 440px), calc(100% - 40px)); max-height:min(94vh, 94dvh); }
+.shop-modal.has-thumbs { --photo-w:min(440px, calc((90vh - 165px) * var(--ratio))); }
+.modal-info p { line-height:1.5; }
+.modal-info h2 { margin:10px 0 8px; font-size:22px; }
+.modal-info h3 { margin:12px 0 6px; }
+.modal-details { margin-top:10px; }
+.modal-details li { padding:5px 0; }
+.modal-rules { line-height:1.45; }
+.modal-link { margin-top:8px; }
+.modal-info .product-command { margin:10px 0; }
+@media (max-width:700px) {
+.shop-modal, .shop-modal.has-thumbs { width:min(460px, calc(100% - 24px)); }
+}
