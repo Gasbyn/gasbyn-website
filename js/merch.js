@@ -1,6 +1,6 @@
 /* Merch: galerie, počet kusů a předvyplněná objednávka */
 (function () {
-  var PRICE = 480, SHIPPING = 89, MAIL = "gasbynspoluprace@seznam.cz", STOCK = 9;
+  var PRICE = 480, SHIPPING = 89, MAIL = "gasbynspoluprace@seznam.cz", STOCK = 8;
   var image = document.getElementById("gallery-image");
   var thumbs = Array.prototype.slice.call(document.querySelectorAll(".gallery-thumb"));
   var current = 0, qty = 1;

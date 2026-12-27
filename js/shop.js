@@ -24,7 +24,7 @@ const products = [
             ["Střih", "Moderní oversized"],
             ["Barva", "Černá"],
             ["Velikost", "Pouze M (model má 175 cm)"],
-            ["Skladem", "9 ks, omezená první várka"]
+            ["Skladem", "8 ks, omezená první várka"]
         ],
         rules: ["Po nákupu mi napiš soukromou zprávu, domluvíme doručení."],
         code: "!buy merch"
