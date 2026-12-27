@@ -6,11 +6,25 @@ const products = [
 
     {
         name: "Merch: Tričko Gasbyn 1",
-        description: "Oversized tričko GASBYN 59. Klikni na fotku a uvidíš všechny fotky a velikosti. Velikost a doručení domluvíme v soukromé zprávě.",
+        description: "Oversized tričko GASBYN 59. Všechny fotky si tu proklikáš. Velikost a doručení domluvíme v soukromé zprávě.",
         status: "Cena: 345 000 Granulek",
         image: "assets/images/merch-model-front.webp",
         imagePosition: "center 30%",
+        images: [
+            "assets/images/merch-model-front.webp",
+            "assets/images/merch-model-back.webp",
+            "assets/images/merch-front-flat.webp",
+            "assets/images/merch-back-flat.webp"
+        ],
         link: "merch.html",
+        linkText: "Velikosti a detaily na stránce Merch",
+        details: [
+            ["Materiál", "Single Jersey, 100 % bavlna"],
+            ["Střih", "Moderní oversized"],
+            ["Barva", "Černá"],
+            ["Velikosti", "XS – 3XL"]
+        ],
+        rules: ["Po nákupu mi napiš soukromou zprávu, domluvíme velikost a doručení."],
         code: "!buy merch"
     },
 
@@ -27,8 +41,7 @@ const products = [
         description: "Gasbyn ti daruje Suba přímo na streamu (můžeš vybrat, jestli sobě, nebo někomu jinému)",
         status: "Cena: 21 500 Granulek",
         image: "assets/images/sub.png",
-        code: "!buy sub",
-        locked: true
+        code: "!buy sub"
     },
     
     {
@@ -44,7 +57,8 @@ const products = [
         description: "Gasbyn hraje jen s jednou raritou zbraní",
         status: "Cena: 350 Granulek",
         image: "assets/images/Rarita.png",
-        code: "!buy rarita [Sem dej tvoji Raritu]"
+        code: "!buy rarita [Sem dej tvoji Raritu]",
+        rules: ["Za [Sem dej tvoji Raritu] napiš raritu, kterou chceš."]
     },
 
     {
@@ -60,7 +74,8 @@ const products = [
         description: "Gasbyn hraje jen s jednou kategorií zbraní",
         status: "Cena: 500 Granulek",
         image: "assets/images/kategorie.png",
-        code: "!buy kategorie [Sem dej tvoji Kategorii]"
+        code: "!buy kategorie [Sem dej tvoji Kategorii]",
+        rules: ["Za [Sem dej tvoji Kategorii] napiš kategorii zbraní, kterou chceš."]
     },
 
     {
@@ -68,7 +83,8 @@ const products = [
         description: "AI řekne tvoji zprávu na Streamu (Sprostý/Nevhodný Slova = BAN)",
         status: "Cena: 750 Granulek",
         image: "assets/images/TTS.png",
-        code: "!tts [Sem dej tvoji Zprávu]"
+        code: "!tts [Sem dej tvoji Zprávu]",
+        rules: ["Sprostá a nevhodná slova = BAN."]
     },
 
     {
@@ -105,31 +121,32 @@ const products = [
 
 ];
 
+const COMMON_RULES = [
+    "Nakupuj pouze při aktivním streamu. Mimo stream se granulky nejspíš strhnou a odměnu nedostaneš.",
+    "Ceny a dostupnost se můžou měnit, aktuální stav je vždy na streamu."
+];
+
 function displayProducts() {
     shopGrid.innerHTML = "";
 
-    products.forEach(product => {
+    products.forEach((product, index) => {
         const card = document.createElement("div");
         card.className = product.locked ? "product-card is-locked" : "product-card";
+        card.dataset.index = index;
 
         const position = product.imagePosition ? ` style="object-position:${product.imagePosition}"` : "";
-        const image = `<img src="${product.image}" alt="${product.name}"${position}>`;
 
         card.innerHTML = `
             <div class="product-image">
-                ${product.link ? `<a href="${product.link}" aria-label="Otevřít stránku Merch">${image}</a>` : image}
+                <img src="${product.image}" alt="${product.name}"${position}>
             </div>
             <div class="product-content">
                 <span class="product-status">${product.locked ? "🔒 Neaktivní" : product.status}</span>
                 <h2>${product.name}</h2>
-                <p>${product.description}</p>
-                ${product.locked ? `
-                <div class="product-command">Tuhle odměnu teď nejde koupit.</div>
-                <button class="locked-product" type="button" disabled>🔒 Zamčeno</button>` : `
-                <div class="product-command">Příkaz: ${product.code}</div>
-                <button class="copy-product" data-code="${product.code}">
-                    ${COPY_ICON} Zkopírovat příkaz
-                </button>`}
+                <p class="product-short">${product.description}</p>
+                <button class="copy-product" type="button" aria-haspopup="dialog">
+                    ${COPY_ICON} Zobrazit info / Zkopírovat
+                </button>
             </div>
         `;
 
@@ -137,32 +154,99 @@ function displayProducts() {
     });
 }
 
+const modal = document.createElement("dialog");
+modal.className = "shop-modal";
+modal.setAttribute("aria-labelledby", "modalTitle");
+document.body.appendChild(modal);
+
+let photos = [];
+let photoIndex = 0;
+
+function showPhoto(index) {
+    photoIndex = (index + photos.length) % photos.length;
+    modal.querySelector(".modal-photo").src = photos[photoIndex];
+    modal.querySelectorAll(".modal-thumb").forEach((thumb, i) => {
+        thumb.classList.toggle("active", i === photoIndex);
+        thumb.setAttribute("aria-pressed", String(i === photoIndex));
+    });
+}
+
+function openProduct(product) {
+    photos = product.images || [product.image];
+    const many = photos.length > 1;
+    const rules = (product.rules || []).concat(COMMON_RULES);
+
+    modal.innerHTML = `
+        <button class="modal-close" type="button" aria-label="Zavřít">×</button>
+        <div class="modal-body">
+            <div class="modal-gallery">
+                <div class="modal-stage">
+                    <img class="modal-photo" src="${photos[0]}" alt="${product.name}">
+                    ${many ? `
+                    <button class="modal-arrow modal-prev" type="button" aria-label="Předchozí fotka">‹</button>
+                    <button class="modal-arrow modal-next" type="button" aria-label="Další fotka">›</button>` : ""}
+                </div>
+                ${many ? `<div class="modal-thumbs">${photos.map((src, i) => `
+                    <button class="modal-thumb" type="button" data-photo="${i}" aria-label="Fotka ${i + 1}"><img src="${src}" alt=""></button>`).join("")}
+                </div>` : ""}
+            </div>
+            <div class="modal-info">
+                <span class="product-status">${product.locked ? "🔒 Neaktivní" : product.status}</span>
+                <h2 id="modalTitle">${product.name}</h2>
+                <p>${product.description}</p>
+                ${product.details ? `<ul class="modal-details">${product.details.map(([label, value]) => `<li><span>${label}</span><b>${value}</b></li>`).join("")}</ul>` : ""}
+                <h3>Pravidla</h3>
+                <ul class="modal-rules">${rules.map(rule => `<li>${rule}</li>`).join("")}</ul>
+                ${product.link ? `<a class="modal-link" href="${product.link}">${product.linkText} →</a>` : ""}
+                ${product.locked ? `<button class="locked-product" type="button" disabled>🔒 Zamčeno</button>` : `
+                <div class="product-command">Příkaz: <code>${product.code}</code></div>
+                <button class="copy-product modal-copy" type="button" data-code="${product.code}">
+                    ${COPY_ICON} Zkopírovat příkaz
+                </button>`}
+            </div>
+        </div>
+    `;
+
+    if (many) showPhoto(0);
+    modal.showModal();
+    modal.scrollTop = 0;
+    document.documentElement.classList.add("modal-open");
+}
+
 displayProducts();
 
-document.addEventListener("click", async (event) => {
-    const button = event.target.closest(".copy-product");
-    if (!button) return;
+modal.addEventListener("close", () => document.documentElement.classList.remove("modal-open"));
 
-    const code = button.dataset.code;
-
-    try {
-        await navigator.clipboard.writeText(code);
-        showShopToast("Příkaz zkopírován");
-        button.innerHTML = "✓ Zkopírováno";
-        setTimeout(() => {
-            button.innerHTML = COPY_ICON + " Zkopírovat příkaz";
-        }, 2000);
-    } catch (error) {
-        console.error("Nepodařilo se zkopírovat:", error);
-    }
+shopGrid.addEventListener("click", (event) => {
+    const card = event.target.closest(".product-card");
+    if (card) openProduct(products[card.dataset.index]);
 });
 
-function showShopToast(message) {
-    const toast = document.getElementById("shopToast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(window.shopToastTimer);
-    window.shopToastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
-}
+modal.addEventListener("click", async (event) => {
+    // klik na ztmavené pozadí nebo křížek okno zavře
+    if (event.target === modal || event.target.closest(".modal-close")) return modal.close();
+    if (event.target.closest(".modal-prev")) return showPhoto(photoIndex - 1);
+    if (event.target.closest(".modal-next")) return showPhoto(photoIndex + 1);
+    const thumb = event.target.closest(".modal-thumb");
+    if (thumb) return showPhoto(Number(thumb.dataset.photo));
+
+    const button = event.target.closest(".modal-copy");
+    if (!button) return;
+
+    try {
+        await navigator.clipboard.writeText(button.dataset.code);
+        button.innerHTML = "✓ Zkopírováno";
+    } catch (error) {
+        console.error("Nepodařilo se zkopírovat:", error);
+        button.innerHTML = "Nejde zkopírovat, opiš příkaz ručně";
+    }
+    setTimeout(() => {
+        button.innerHTML = COPY_ICON + " Zkopírovat příkaz";
+    }, 2000);
+});
+
+modal.addEventListener("keydown", (event) => {
+    if (photos.length < 2) return;
+    if (event.key === "ArrowLeft") showPhoto(photoIndex - 1);
+    if (event.key === "ArrowRight") showPhoto(photoIndex + 1);
+});
