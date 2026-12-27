@@ -421,9 +421,6 @@ box-shadow:0 26px 70px rgba(255,140,0,.25);
 .modal-gallery { width:100%; max-width:calc(55vh * var(--ratio)); margin:0 auto; }
 .modal-info { padding-top:0; }
 }
-@media (prefers-reduced-motion:reduce) {
-.shop-modal, .modal-photo { transition:none; animation:none; transform:none !important; }
-}
 
 .shop-modal { width:min(calc(var(--photo-w) + 440px), calc(100% - 40px)); max-height:min(94vh, 94dvh); }
 .shop-modal.has-thumbs { --photo-w:min(440px, calc((90vh - 165px) * var(--ratio))); }
@@ -437,4 +434,36 @@ box-shadow:0 26px 70px rgba(255,140,0,.25);
 .modal-info .product-command { margin:10px 0; }
 @media (max-width:700px) {
 .shop-modal, .shop-modal.has-thumbs { width:min(460px, calc(100% - 24px)); }
+}
+
+/* ===== PLYNULÉ ANIMACE PO NAJETÍ =====
+   Na přání běží i při vypnutých animacích v systému (prefers-reduced-motion),
+   proto silnější selektory a !important proti obecnému vypnutí v responsive.css. */
+.shop-grid .product-card,
+.shop-grid .shop-info,
+.shop-info.shop-info {
+transition:transform .75s cubic-bezier(.22,1,.36,1), box-shadow .75s ease, border-color .55s ease, background .55s ease, filter .75s ease !important;
+}
+.shop-grid .product-card .product-image img,
+.shop-modal .modal-photo {
+transition:transform .75s cubic-bezier(.22,1,.36,1), filter .65s ease !important;
+}
+.shop-grid .product-card .copy-product,
+.shop-modal .modal-info .copy-product {
+transition:transform .75s cubic-bezier(.22,1,.36,1), box-shadow .75s ease, background .55s ease !important;
+}
+.shop-grid .product-card .copy-product::before,
+.shop-modal .modal-info .copy-product::before {
+transition:left 1s cubic-bezier(.22,1,.36,1) !important;
+}
+.shop-grid .product-card::after,
+.shop-grid .product-card::before {
+transition:left 1.2s cubic-bezier(.22,1,.36,1), height .55s ease, box-shadow .55s ease !important;
+}
+dialog.shop-modal {
+transition:transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s ease, border-color .5s ease !important;
+}
+dialog.shop-modal[open] { animation:modalIn .3s ease !important; }
+.shop-modal .modal-arrow, .shop-modal .modal-thumb, .shop-modal .modal-close {
+transition:background .35s ease, border-color .35s ease !important;
 }

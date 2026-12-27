@@ -1,6 +1,7 @@
 const shopGrid = document.getElementById("shopGrid");
 
 const COPY_ICON = '<img class="btn-icon" src="assets/icons/copy.svg" alt="">';
+const INFO_ICON = '<img class="btn-icon" src="assets/icons/info.svg" alt="">';
 
 const products = [
 
@@ -145,7 +146,7 @@ function displayProducts() {
                 <h2>${product.name}</h2>
                 <p class="product-short">${product.description}</p>
                 <button class="copy-product" type="button" aria-haspopup="dialog">
-                    ${COPY_ICON} Zobrazit info / Zkopírovat
+                    ${INFO_ICON} Zobrazit info / Zkopírovat
                 </button>
             </div>
         `;
