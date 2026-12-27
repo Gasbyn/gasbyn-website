@@ -60,6 +60,16 @@
     return field ? field.value.trim() : "";
   }
 
+  function fullPhone() {
+    var country = document.getElementById("order-phone-country");
+    var local = document.getElementById("order-phone-local");
+    var phone = document.getElementById("order-phone");
+    var number = local ? local.value.replace(/[\\s().-]/g, "") : "";
+    var complete = (country ? country.value : "+420") + number;
+    if (phone) phone.value = complete;
+    return complete;
+  }
+
   function message() {
     return [
       "Dobrý den, chci objednat tričko Gasbyn 1.",
@@ -71,7 +81,7 @@
       "Celkem: " + formatPrice(PRICE * qty + SHIPPING),
       "",
       "Jméno a příjmení: " + fieldValue("order-name"),
-      "Telefon: " + fieldValue("order-phone"),
+      "Telefon: " + fullPhone(),
       "E-mail: " + fieldValue("order-email"),
       "Výdejní místo Zásilkovny: " + fieldValue("order-pickup")
     ].join("\n");
@@ -182,7 +192,7 @@
         console.error("Merch order submit failed:", error);
         showOrderStatus(
           "is-error",
-          "Odeslání se nepodařilo potvrdit. Objednávka mohla, ale nemusela dorazit. Neodesílej ji hned znovu; nejdřív ověř e-mail nebo napiš na Discord či Instagram."
+          "Odeslání se nepodařilo potvrdit. Objednávka mohla, ale nemusela dorazit. Otevři níže „Nefunguje odeslání? Objednej ručně“ a pošli údaje e-mailem, přes Instagram nebo Discord."
         );
         orderSubmit.textContent = "Zkusit znovu";
         orderSubmit.disabled = false;
@@ -194,6 +204,7 @@
   var copyButton = document.getElementById("order-copy");
   if (copyButton) {
     copyButton.addEventListener("click", function () {
+      fullPhone();
       var failed = function () {
         notify("Kopírování se nezdařilo. Napiš mi na Discord nebo Instagram.");
       };
