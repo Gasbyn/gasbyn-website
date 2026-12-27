@@ -243,3 +243,77 @@
   .merch-form-fields { grid-template-columns:minmax(0,1fr); }
   .merch-form-fields .merch-field-wide { grid-column:auto; }
 }
+
+
+/* Telefonní předvolba a ruční záložní objednávka */
+.merch-phone-field {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  gap:7px;
+  color:#e7e7e7;
+  font-size:13px;
+  font-weight:700;
+}
+.merch-phone-row {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+  gap:8px;
+}
+.merch-phone-row select,
+.merch-phone-row input {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  padding:10px 9px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:9px;
+  outline:none;
+  background:#101010;
+  color:#fff;
+  font:inherit;
+  font-size:13px;
+}
+.merch-phone-row select:focus,
+.merch-phone-row input:focus {
+  border-color:#ff9d00;
+  box-shadow:0 0 0 3px rgba(255,140,0,.12);
+}
+.merch-backup {
+  margin-top:12px;
+  border:1px solid rgba(255,140,0,.3);
+  border-radius:10px;
+  overflow:hidden;
+}
+.merch-backup summary {
+  padding:12px 14px;
+  color:#ffb13b;
+  background:rgba(255,140,0,.07);
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  list-style:none;
+}
+.merch-backup summary::-webkit-details-marker { display:none; }
+.merch-backup summary::after { content:"＋"; float:right; }
+.merch-backup[open] summary::after { content:"−"; }
+.merch-backup-inner { padding:13px; }
+.merch-backup-inner > p:first-child {
+  margin:0 0 12px;
+  color:#bbb;
+  font-size:12px;
+  line-height:1.55;
+}
+.merch-backup-links {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+}
+.merch-backup-links a { color:#ffad33; overflow-wrap:anywhere; }
+.merch-backup-links span { color:#eee; }
+.merch-backup .merch-copy { margin-top:13px; }
+@media (max-width:550px) {
+  .merch-phone-row { grid-template-columns:minmax(0, 1fr); }
+}
