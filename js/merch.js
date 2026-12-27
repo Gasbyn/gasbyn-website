@@ -105,7 +105,7 @@
     if (stock) stock.textContent = STOCK;
     if (orderQty) orderQty.value = String(qty);
     if (orderTotal) orderTotal.value = formatPrice(total);
-    if (orderSubject) orderSubject.value = "Objednávka: tričko Gasbyn 1 (M, " + qty + " ks)";
+    if (orderSubject) orderSubject.value = "NOVÁ OBJEDNÁVKA MERCHE – GASBYN 59 (M, " + qty + " ks)";
   }
 
   var minusButton = document.getElementById("qty-minus");
@@ -148,8 +148,8 @@
       orderSubmit.textContent = "Odesílám objednávku…";
       orderStatus.hidden = true;
 
-      var messageField = document.getElementById("order-message");
-      if (messageField) messageField.value = message();
+      var replyToField = document.getElementById("order-replyto");
+      if (replyToField) replyToField.value = fieldValue("order-email");
 
       var payload = {};
       new FormData(orderForm).forEach(function (value, key) {
