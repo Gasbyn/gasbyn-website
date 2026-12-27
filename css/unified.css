@@ -4,14 +4,14 @@
 
 /* nadpis stránky */
 .page-hero, .shop-hero { text-align:center; padding:100px 20px 30px; }
-.page-hero h1, .shop-hero h1 { color:#ff8c00; font-size:56px; font-weight:800; margin:0 0 15px; }
+.page-hero h1, .shop-hero h1 { color:var(--accent); font-size:56px; font-weight:800; margin:0 0 15px; }
 .page-hero > p, .shop-hero > p { color:#d0d0d0; font-size:20px; line-height:1.6; max-width:820px; margin:0 auto; }
 .page-hero h1 img { width:.85em; height:.85em; vertical-align:-.12em; margin-right:.15em; }
 .shop-hero + .shop-info, .page-hero + .shop-info { margin-top:0; }
-.info-box a { color:#ff9d00; }
+.info-box a { color:var(--accent-2); }
 
 /* nadpisy sekcí */
-.about h2:not(#_), .youtube h2:not(#_), .kick h2:not(#_), .optimizer-section h2:not(#_) { color:#ff8c00; }
+.about h2:not(#_), .youtube h2:not(#_), .kick h2:not(#_), .optimizer-section h2:not(#_) { color:var(--accent); }
 
 /* karty */
 :is(.product-card,.command-card,.card,.youtube-card,.kick-card,.optimizer-card,.stat,.optimizer-video):not(#_) {
@@ -30,62 +30,62 @@ top:0;
 left:0;
 width:100%;
 height:3px;
-background:#ff8c00;
+background:var(--accent);
 z-index:2;
 transition:height .55s ease, box-shadow .55s ease !important;
 }
 :is(.product-card,.command-card,.card,.youtube-card,.kick-card,.optimizer-card,.stat,.optimizer-video):not(.is-locked):not(#_):hover {
 transform:translateY(-6px) scale(1.03) !important;
-box-shadow:0 18px 40px rgba(255,140,0,.2);
-border-color:rgba(255,140,0,.35);
+box-shadow:0 18px 40px rgba(var(--accent-rgb),.2);
+border-color:rgba(var(--accent-rgb),.35);
 filter:brightness(1.04);
 }
 :is(.product-card,.command-card,.card,.youtube-card,.kick-card,.optimizer-card,.stat,.optimizer-video):not(.is-locked):not(#_):hover::before {
 height:5px;
-box-shadow:0 0 16px rgba(255,140,0,.5);
+box-shadow:0 0 16px rgba(var(--accent-rgb),.5);
 }
 .product-card.is-locked:not(#_)::before { background:#666; }
 :is(.card,.youtube-card,.kick-card,.command-card,.optimizer-card,.stat) h3:not(#_),
-.card.kick-stat-card h3:not(#_), .stat span:not(#_) { color:#ff9d00; }
-.command-card .tag:not(#_) { color:#ff9d00; }
+.card.kick-stat-card h3:not(#_), .stat span:not(#_) { color:var(--accent-2); }
+.command-card .tag:not(#_) { color:var(--accent-2); }
 
 /* panely bez zvětšování */
 :is(.panel,.merch-panel,.optimizer-info):not(#_) {
 background:#202020;
 border:1px solid rgba(255,255,255,.06);
-border-top:3px solid #ff8c00;
+border-top:3px solid var(--accent);
 border-radius:18px;
 }
 .panel { padding:24px 26px; text-align:left; color:#bdbdbd; line-height:1.7; }
-.panel h2 { color:#ff9d00; font-size:20px; margin:0 0 12px; }
+.panel h2 { color:var(--accent-2); font-size:20px; margin:0 0 12px; }
 .panel strong { color:#fff; }
-.panel a { color:#ff9d00; overflow-wrap:anywhere; }
+.panel a { color:var(--accent-2); overflow-wrap:anywhere; }
 
 /* tlačítka */
 :is(.copy,.copy-product,.optimizer-download,.youtube-card > a:not(.latest-video-link),.kick-card > a):not(#_) {
-background:#ff8c00;
-color:#fff !important;
+background:var(--accent);
+color:var(--on-accent) !important;
 border:0;
 border-radius:10px;
 font-weight:700;
 transition:transform .75s cubic-bezier(.22,1,.36,1), box-shadow .75s ease, background .55s ease !important;
 }
 :is(.copy,.copy-product,.optimizer-download,.youtube-card > a:not(.latest-video-link),.kick-card > a):not(#_):hover {
-background:#ffa31a;
+background:var(--accent-2);
 transform:translateY(-4px) scale(1.07) !important;
-box-shadow:0 10px 25px rgba(255,140,0,.3);
+box-shadow:0 10px 25px rgba(var(--accent-rgb),.3);
 }
-.favorite:not(#_) { background:transparent; color:#ff9d00; border:1px solid rgba(255,140,0,.45); border-radius:10px; }
+.favorite:not(#_) { background:transparent; color:var(--accent-2); border:1px solid rgba(var(--accent-rgb),.45); border-radius:10px; }
 :is(.favorite,.category,.merch-copy,.hero-buttons a,.contact-button,.logo,.nav-links a):not(#_) {
 transition:transform .75s cubic-bezier(.22,1,.36,1), box-shadow .75s ease, background .55s ease, color .5s ease, border-color .5s ease !important;
 }
-:is(.favorite,.merch-copy):not(#_):hover { transform:translateY(-4px) scale(1.05) !important; background:rgba(255,140,0,.12); box-shadow:0 10px 25px rgba(255,140,0,.2); }
+:is(.favorite,.merch-copy):not(#_):hover { transform:translateY(-4px) scale(1.05) !important; background:rgba(var(--accent-rgb),.12); box-shadow:0 10px 25px rgba(var(--accent-rgb),.2); }
 .hero-buttons a:not(#_):hover, .contact-button:not(#_):hover { transform:translateY(-4px) scale(1.07) !important; }
 .nav-links a:not(#_):hover { transform:translateY(-3px) scale(1.05) !important; }
 .logo:not(#_):hover { transform:scale(1.1) !important; }
 .category:not(#_):hover { transform:translateY(-4px) scale(1.07) !important; }
-.category:not(#_):hover, .category.active:not(#_) { background:#ff8c00; color:#fff; box-shadow:0 8px 22px rgba(255,140,0,.25); }
-#search:not(#_):focus { box-shadow:0 0 0 3px rgba(255,140,0,.35); }
+.category:not(#_):hover, .category.active:not(#_) { background:var(--accent); color:var(--on-accent); box-shadow:0 8px 22px rgba(var(--accent-rgb),.25); }
+#search:not(#_):focus { box-shadow:0 0 0 3px rgba(var(--accent-rgb),.35); }
 #toast:not(#_) { background:#222; color:#fff; box-shadow:0 12px 40px rgba(0,0,0,.45); }
 .product-image img:not(#_), .latest-video-thumb:not(#_) { transition:transform .75s cubic-bezier(.22,1,.36,1), filter .65s ease !important; }
 
@@ -116,14 +116,34 @@ main > *:nth-child(n+3):not(#_) { animation-delay:.16s !important; }
 width:min(700px,90%);
 margin:0 auto 40px;
 padding:18px 22px;
-background:rgba(255,140,0,.08);
-border:1px solid rgba(255,140,0,.28);
+background:rgba(var(--accent-rgb),.08);
+border:1px solid rgba(var(--accent-rgb),.28);
 border-radius:14px;
 text-align:center;
 transition:transform .75s cubic-bezier(.22,1,.36,1), box-shadow .75s ease, border-color .55s ease !important;
 }
-.shop-info:not(#_):hover { transform:scale(1.03) translateY(-5px) !important; box-shadow:0 14px 36px rgba(255,140,0,.2); }
-.shop-info strong { color:#ff9d00; margin-bottom:8px; }
+.shop-info:not(#_):hover { transform:scale(1.03) translateY(-5px) !important; box-shadow:0 14px 36px rgba(var(--accent-rgb),.2); }
+.shop-info strong { color:var(--accent-2); margin-bottom:8px; }
 .shop-info p { margin:0; color:#d0d0d0; font-size:15px; line-height:1.65; }
 section.panel { width:min(860px,90%) !important; max-width:860px !important; margin:0 auto 48px !important; padding:24px 26px !important; }
 .shop-grid { margin-top:0; }
+
+/* ===== BARVY PODLE SLUŽBY =====
+   Výchozí je oranžová Gasbyn. Třída theme-* přebarví stránku, sekci nebo kartu. */
+:root, .theme-gasbyn { --accent:#ff8c00; --accent-2:#ff9d00; --accent-rgb:255,140,0; --on-accent:#fff; }
+.theme-kick { --accent:#53fc18; --accent-2:#6dff38; --accent-rgb:83,252,24; --on-accent:#0a0a0a; }
+.theme-yt { --accent:#ff0033; --accent-2:#ff3355; --accent-rgb:255,0,51; --on-accent:#fff; }
+.theme-discord { --accent:#5865f2; --accent-2:#7b86ff; --accent-rgb:88,101,242; --on-accent:#fff; }
+.theme-instagram { --accent:#e1306c; --accent-2:#f25a8d; --accent-rgb:225,48,108; --on-accent:#fff; }
+.theme-tiktok { --accent:#25f4ee; --accent-2:#6ffaf6; --accent-rgb:37,244,238; --on-accent:#0a0a0a; }
+
+[class*="theme-"] .page-hero h1:not(#_), [class*="theme-"] .shop-hero h1:not(#_),
+[class*="theme-"] h2:is(.reveal):not(#_), [class*="theme-"] .shop-info strong:not(#_),
+.youtube[class*="theme-"] h2:not(#_), .kick[class*="theme-"] h2:not(#_) { color:var(--accent); }
+[class*="theme-"] h1 { color:var(--accent) !important; }
+[class*="theme-"] .shop-info a, [class*="theme-"] .panel a, [class*="theme-"] .latest-video-open, [class*="theme-"] .latest-video-label { color:var(--accent-2) !important; }
+[class*="theme-"] .stat span:not(#_), [class*="theme-"] h3:not(#_), [class*="theme-"] .tag:not(#_) { color:var(--accent-2); }
+[class*="theme-"].card h3:not(#_) { color:var(--accent-2); }
+.theme-kick .copy-product img[src$="info.svg"] { filter:brightness(0); }
+.latest-video-card > h3:first-child:not(#_) { padding-top:28px; }
+[class*="theme-"] :focus-visible { outline-color:var(--accent) !important; }

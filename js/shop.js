@@ -157,7 +157,7 @@ function displayProducts() {
 }
 
 const modal = document.createElement("dialog");
-modal.className = "shop-modal";
+modal.className = "shop-modal theme-kick";
 modal.setAttribute("aria-labelledby", "modalTitle");
 document.body.appendChild(modal);
 
