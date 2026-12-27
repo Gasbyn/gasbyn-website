@@ -7,7 +7,7 @@ const products = [
 
     {
         name: "Merch: Tričko Gasbyn 1",
-        description: "Oversized tričko GASBYN 59. Všechny fotky si tu proklikáš. Velikost a doručení domluvíme v soukromé zprávě.",
+        description: "Oversized tričko GASBYN 59. Dostupné pouze ve velikosti M, omezená první várka.",
         status: "Cena: 345 000 Granulek",
         image: "assets/images/merch-model-front.webp",
         imagePosition: "center 30%",
@@ -18,14 +18,15 @@ const products = [
             "assets/images/merch-back-flat.webp"
         ],
         link: "merch.html",
-        linkText: "Velikosti a detaily na stránce Merch",
+        linkText: "Stránka Merch",
         details: [
             ["Materiál", "Single Jersey, 100 % bavlna"],
             ["Střih", "Moderní oversized"],
             ["Barva", "Černá"],
-            ["Velikosti", "XS – 3XL"]
+            ["Velikost", "Pouze M (model má 175 cm)"],
+            ["Skladem", "9 ks, omezená první várka"]
         ],
-        rules: ["Po nákupu mi napiš soukromou zprávu, domluvíme velikost a doručení."],
+        rules: ["Po nákupu mi napiš soukromou zprávu, domluvíme doručení."],
         code: "!buy merch"
     },
 
