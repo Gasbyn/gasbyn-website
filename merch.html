@@ -107,9 +107,22 @@
 <label for="order-email">E-mail
 <input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required>
 </label>
-<label for="order-phone">Telefon
-<input id="order-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
-</label>
+<div class="merch-phone-field">
+<label for="order-phone-country">Předvolba</label>
+<div class="merch-phone-row">
+<select id="order-phone-country" aria-label="Stát telefonního čísla">
+<option value="+420" selected>🇨🇿 Česko (+420)</option>
+<option value="+421">🇸🇰 Slovensko (+421)</option>
+<option value="+49">🇩🇪 Německo (+49)</option>
+<option value="+48">🇵🇱 Polsko (+48)</option>
+<option value="+43">🇦🇹 Rakousko (+43)</option>
+<option value="+44">🇬🇧 Velká Británie (+44)</option>
+<option value="+1">🇺🇸 USA / Kanada (+1)</option>
+</select>
+<input id="order-phone-local" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Telefonní číslo" maxlength="20" required aria-label="Telefonní číslo bez mezinárodní předvolby">
+<input id="order-phone" name="phone" type="hidden">
+</div>
+</div>
 <label class="merch-field-wide" for="order-pickup">Výdejní místo Zásilkovny (název a město / adresa)
 <textarea id="order-pickup" name="pickup_point" rows="3" maxlength="300" placeholder="Např. Zásilkovna – název pobočky, město" required></textarea>
 </label>
@@ -124,8 +137,19 @@
 </form>
 </div>
 </details>
-<button class="merch-copy" type="button" id="order-copy">Zkopírovat údaje pro Discord / Instagram</button>
-<p class="merch-copy-hint">Když formulář nebude fungovat, můžeš objednávku poslat také ručně přes Discord nebo Instagram.</p>
+<details class="merch-backup">
+<summary>Nefunguje odeslání? Objednej ručně</summary>
+<div class="merch-backup-inner">
+<p>Pokud se objednávka přes formulář nepodaří odeslat, můžeš mi údaje poslat přímo. Nejdřív klikni na „Zkopírovat údaje“ a potom je vlož do zprávy na jednom z těchto kontaktů:</p>
+<div class="merch-backup-links">
+<a href="mailto:gasbynspoluprace@seznam.cz?subject=Objednavka%20merch%20Gasbyn">E-mail: gasbynspoluprace@seznam.cz</a>
+<a href="https://www.instagram.com/gasbyn59/" target="_blank" rel="noopener noreferrer">Instagram: @gasbyn59</a>
+<span>Discord: @gasbyn</span>
+</div>
+<button class="merch-copy" type="button" id="order-copy">Zkopírovat údaje pro zprávu</button>
+<p class="merch-copy-hint">Zkopírované údaje vlož do e-mailu, Instagram DM nebo Discord DM a ručně odešli.</p>
+</div>
+</details>
 </div>
 </section>
 
