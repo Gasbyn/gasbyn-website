@@ -136,3 +136,108 @@
   .merch-panel { padding: 20px 16px; }
   .merch-section.merch-panel { width: calc(100% - 28px); }
 }
+
+
+/* ===== OBJEDNÁVKOVÝ FORMULÁŘ ===== */
+.merch-order { margin: 14px 0 0; }
+.merch-order summary {
+  display:block;
+  padding:13px 16px;
+  border-radius:10px;
+  background:#ff8c00;
+  color:#171717;
+  font-weight:800;
+  text-align:center;
+  cursor:pointer;
+  list-style:none;
+  transition:background .25s ease, transform .25s ease;
+}
+.merch-order summary::-webkit-details-marker { display:none; }
+.merch-order summary::after { content:"＋"; float:right; font-size:17px; line-height:1.2; }
+.merch-order[open] summary { border-radius:10px 10px 0 0; }
+.merch-order[open] summary::after { content:"−"; }
+.merch-order summary:hover { background:#ffa52b; transform:translateY(-2px); }
+.merch-order-inner {
+  padding:17px;
+  background:#191919;
+  border:1px solid rgba(255,140,0,.25);
+  border-top:0;
+  border-radius:0 0 12px 12px;
+}
+.merch-form-intro, .merch-form-footnote {
+  color:#bdbdbd;
+  font-size:13px;
+  line-height:1.55;
+}
+.merch-form-intro { margin:0 0 15px; }
+.merch-form-fields {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.merch-form-fields label {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  gap:7px;
+  color:#e7e7e7;
+  font-size:13px;
+  font-weight:700;
+}
+.merch-form-fields .merch-field-wide { grid-column:1 / -1; }
+.merch-form-fields input, .merch-form-fields textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:11px 12px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:9px;
+  outline:none;
+  background:#101010;
+  color:#fff;
+  font:500 14px inherit;
+}
+.merch-form-fields input:focus, .merch-form-fields textarea:focus {
+  border-color:#ff9d00;
+  box-shadow:0 0 0 3px rgba(255,140,0,.12);
+}
+.merch-form-fields textarea { resize:vertical; min-height:78px; }
+.merch-form-fields input::placeholder, .merch-form-fields textarea::placeholder { color:#777; }
+.merch-consent {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:15px;
+  color:#c7c7c7;
+  font-size:12px;
+  line-height:1.5;
+}
+.merch-consent input { flex:0 0 auto; margin:3px 0 0; accent-color:#ff8c00; }
+.merch-consent a { color:#ffad33; }
+.merch-form-footnote { margin:12px 0; }
+.merch-order-status {
+  margin:12px 0;
+  padding:11px 12px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.5;
+}
+.merch-order-status.is-success {
+  border:1px solid rgba(65,180,115,.45);
+  background:rgba(65,180,115,.1);
+  color:#a9ebc5;
+}
+.merch-order-status.is-error {
+  border:1px solid rgba(255,100,100,.4);
+  background:rgba(255,100,100,.08);
+  color:#ffb4b4;
+}
+.merch-submit { margin-top:5px; }
+.merch-submit:disabled { opacity:.55; cursor:not-allowed; transform:none !important; }
+.merch-copy-hint { margin:8px 0 0 !important; font-size:12px; color:#888 !important; text-align:center; }
+
+@media (max-width:550px) {
+  .merch-order-inner { padding:14px 11px; }
+  .merch-form-fields { grid-template-columns:minmax(0,1fr); }
+  .merch-form-fields .merch-field-wide { grid-column:auto; }
+}
