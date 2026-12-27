@@ -64,7 +64,7 @@
     var country = document.getElementById("order-phone-country");
     var local = document.getElementById("order-phone-local");
     var phone = document.getElementById("order-phone");
-    var number = local ? local.value.replace(/[\\s().-]/g, "") : "";
+    var number = local ? local.value.replace(/[\s().-]/g, "") : "";
     var complete = (country ? country.value : "+420") + number;
     if (phone) phone.value = complete;
     return complete;
