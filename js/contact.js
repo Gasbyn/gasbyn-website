@@ -1,67 +1,22 @@
-const contactToast = document.getElementById("contactToast");
-
-function showContactToast(message) {
-
-    contactToast.textContent = message;
-
-    contactToast.classList.add("show");
-
-    clearTimeout(window.contactToastTimer);
-
-    window.contactToastTimer = setTimeout(() => {
-
-        contactToast.classList.remove("show");
-
-    }, 2500);
-}
-
-
+/* Kontakt: zkopírování e-mailu */
 document.addEventListener("click", async (event) => {
-
-    const emailButton =
-        event.target.closest(".contact-email");
-
-    if (emailButton) {
-
-        event.preventDefault();
-
-        const email =
-            emailButton.dataset.email;
-
-        try {
-
-            await navigator.clipboard.writeText(email);
-
-            showContactToast(
-                "E-mail zkopírován! 📧"
-            );
-
-        } catch (error) {
-
-            showContactToast(
-                "E-mail se nepodařilo zkopírovat."
-            );
-
-        }
-
+    // klik kamkoliv na kartu = klik na její hlavní tlačítko
+    const card = event.target.closest(".contact-card-item");
+    if (card && !event.target.closest("a, button")) {
+        card.querySelector(".copy-product").click();
         return;
     }
 
-
-    const socialButton =
-        event.target.closest(
-            ".contact-option:not(.contact-email)"
-        );
-
-    if (socialButton) {
-
-        const name =
-            socialButton.querySelector("strong")?.textContent;
-
-        showContactToast(
-            `${name} otevřen!`
-        );
-
+    const button = event.target.closest("[data-email]");
+    if (!button) return;
+    const toast = document.getElementById("shopToast");
+    try {
+        await navigator.clipboard.writeText(button.dataset.email);
+        toast.textContent = "E-mail zkopírován";
+    } catch (error) {
+        toast.textContent = "E-mail se nepodařilo zkopírovat";
     }
-
+    toast.classList.add("show");
+    clearTimeout(window.contactToastTimer);
+    window.contactToastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
 });
