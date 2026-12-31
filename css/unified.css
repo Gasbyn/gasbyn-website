@@ -229,3 +229,39 @@ section.panel { width:min(860px,90%) !important; max-width:860px !important; mar
     min-height:46px;
   }
 }
+
+
+/* Any Kick/YouTube subscription link gets the same orange primary CTA. */
+main a[href*="subscribe"]:not(#_) {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:50px;
+  padding:14px 22px !important;
+  border-radius:13px !important;
+  background:linear-gradient(135deg,#ff9a1a 0%,#ff8a00 48%,#e67700 100%) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 4px 0 #c45f00,0 13px 30px rgba(255,138,0,.3) !important;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.2;
+  text-decoration:none !important;
+  transition:transform .35s ease, box-shadow .35s ease, filter .35s ease !important;
+}
+main a[href*="subscribe"]:not(#_) .cta-icon { filter:brightness(0) invert(1); }
+main a[href*="subscribe"]:not(#_):hover {
+  background:linear-gradient(135deg,#ffad33 0%,#ff920f 52%,#f08000 100%) !important;
+  color:#fff !important;
+  box-shadow:0 7px 0 #c45f00,0 20px 38px rgba(255,138,0,.42) !important;
+  transform:translateY(-4px) !important;
+  filter:brightness(1.04);
+}
+main a[href*="subscribe"]:not(#_):active {
+  transform:translateY(2px) scale(.98) !important;
+  box-shadow:0 1px 0 #c45f00,0 7px 16px rgba(255,138,0,.24) !important;
+  transition-duration:.1s !important;
+}
