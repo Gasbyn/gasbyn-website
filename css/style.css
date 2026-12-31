@@ -676,17 +676,41 @@ border:0;
   border-color:rgba(255,138,0,.5) !important;
   box-shadow:0 22px 50px rgba(255,138,0,.18) !important;
 }
-.youtube-card > a:not(.latest-video-link), .kick-card > a {
-  display:inline-flex !important; align-items:center; justify-content:center; gap:9px;
-  background:#f4f4f4 !important; color:#171717 !important;
-  border:1px solid rgba(255,255,255,.2) !important;
-  box-shadow:0 8px 22px rgba(0,0,0,.18);
+.youtube-card > a:not(.latest-video-link),
+.kick-card > a,
+main a[href*="subscribe"]:not(.latest-video-link) {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  background:#171717 !important;
+  color:#ffad33 !important;
+  border:1px solid rgba(255,138,0,.58) !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
 }
-.youtube-card > a:not(.latest-video-link)::before { content:"▶"; color:#e62117; font-size:14px; }
-.kick-card > a::before { content:"●"; color:#53fc18; font-size:12px; }
-.youtube-card > a:not(.latest-video-link):hover, .kick-card > a:hover {
-  background:#fff !important; box-shadow:0 10px 28px rgba(255,138,0,.22) !important;
+.youtube-card > a:not(.latest-video-link)::before {
+  content:"▶";
+  color:#ffad33;
+  font-size:14px;
 }
+.kick-card > a::before,
+main a[href*="subscribe"]:not(.latest-video-link)::before {
+  content:"●";
+  color:#ff8a00;
+  font-size:12px;
+}
+.youtube-card > a:not(.latest-video-link):hover,
+.kick-card > a:hover,
+main a[href*="subscribe"]:not(.latest-video-link):hover {
+  background:#ff8a00 !important;
+  color:#171717 !important;
+  border-color:#ffad33 !important;
+  box-shadow:0 10px 28px rgba(255,138,0,.3) !important;
+}
+.youtube-card > a:not(.latest-video-link):active,
+.kick-card > a:active { transform:scale(.97) !important; }
+.youtube-card > a:not(.latest-video-link):focus-visible,
+.kick-card > a:focus-visible { outline:2px solid #ffad33; outline-offset:3px; }
 .youtube-card:hover { box-shadow:0 20px 45px rgba(255,138,0,.12) !important; border-color:rgba(255,138,0,.2) !important; }
 .latest-video-play { background:rgba(230,33,23,.94) !important; }
 .latest-video-label { color:#e62117 !important; }
