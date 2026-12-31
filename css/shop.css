@@ -467,3 +467,25 @@ dialog.shop-modal[open] { animation:modalIn .3s ease !important; }
 .shop-modal .modal-arrow, .shop-modal .modal-thumb, .shop-modal .modal-close {
 transition:background .35s ease, border-color .35s ease !important;
 }
+
+
+/* ===== BONUSOVÁ NABÍDKA U PRODUKTU MERCH ===== */
+.product-promo {
+display:flex;
+align-items:center;
+gap:8px;
+margin:12px 0 2px;
+padding:10px 12px;
+border:1px solid rgba(255,166,55,.4);
+border-radius:10px;
+background:linear-gradient(110deg,rgba(255,140,0,.18),rgba(255,194,71,.07));
+color:#ffd08a;
+font-size:13px;
+font-weight:800;
+line-height:1.45;
+}
+.product-promo::before { content:"🎁"; flex:0 0 auto; font-size:17px; }
+.modal-product-promo { margin:12px 0 14px; }
+@media (max-width:550px) {
+.product-promo { padding:9px 10px; font-size:12px; }
+}
