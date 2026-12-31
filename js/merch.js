@@ -76,8 +76,8 @@
       "",
       "Velikost: M (pevná velikost)",
       "Počet kusů: " + qty,
-      "Bonus: 2 samolepky zdarma ke každému tričku",
-      "Počet samolepek zdarma: " + (qty * 2),
+      "Bonus: 3 samolepky zdarma ke každému tričku",
+      "Počet samolepek zdarma: " + (qty * 3),
       "Cena za kus: " + formatPrice(PRICE),
       "Poštovné: " + formatPrice(SHIPPING),
       "Celkem: " + formatPrice(PRICE * qty + SHIPPING),
@@ -107,7 +107,7 @@
     if (plus) plus.disabled = qty >= STOCK;
     if (stock) stock.textContent = STOCK;
     if (orderQty) orderQty.value = String(qty);
-    if (stickerQty) stickerQty.value = String(qty * 2);
+    if (stickerQty) stickerQty.value = String(qty * 3);
     if (orderTotal) orderTotal.value = formatPrice(total);
     if (orderSubject) orderSubject.value = "NOVÁ OBJEDNÁVKA MERCHE – GASBYN 59 (M, " + qty + " ks)";
   }
