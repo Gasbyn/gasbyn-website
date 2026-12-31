@@ -265,3 +265,73 @@ main a[href*="subscribe"]:not(#_):active {
   box-shadow:0 1px 0 #c45f00,0 7px 16px rgba(255,138,0,.24) !important;
   transition-duration:.1s !important;
 }
+
+
+/* ===== DARK BRAND CTA STYLE – Otevřít Kick / Sub / Odebírat ===== */
+.youtube-card > a:not(.latest-video-link),
+.kick-card > a,
+main a[href*="subscribe"] {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  padding:12px 22px !important;
+  border-radius:14px !important;
+  background:#141414 !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.24) !important;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.2;
+  text-decoration:none !important;
+  transform:translateY(0);
+  transition:transform .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease !important;
+}
+.youtube-card > a:not(.latest-video-link) .cta-icon,
+.kick-card > a .cta-icon,
+main a[href*="subscribe"] .cta-icon {
+  display:block;
+  width:20px !important;
+  height:20px !important;
+  min-width:20px;
+  max-width:20px !important;
+  flex:0 0 20px;
+  object-fit:contain;
+  filter:none !important;
+}
+.youtube-card > a:not(.latest-video-link)::before,
+.kick-card > a::before { content:none !important; display:none !important; }
+
+.youtube-card > a:not(.latest-video-link):hover,
+.kick-card > a:hover,
+main a[href*="subscribe"]:hover {
+  background:#1b1b1b !important;
+  color:#fff !important;
+  border-color:#ff8a00 !important;
+  box-shadow:0 10px 24px rgba(255,138,0,.2) !important;
+  transform:translateY(-3px) !important;
+}
+.youtube-card > a:not(.latest-video-link):active,
+.kick-card > a:active,
+main a[href*="subscribe"]:active {
+  transform:translateY(1px) scale(.98) !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.25) !important;
+}
+.youtube-card > a:not(.latest-video-link):focus-visible,
+.kick-card > a:focus-visible,
+main a[href*="subscribe"]:focus-visible {
+  outline:2px solid #ffad33 !important;
+  outline-offset:3px;
+}
+@media (max-width:550px) {
+  .kick-card > a,
+  .youtube-card > a:not(.latest-video-link),
+  main a[href*="subscribe"] {
+    padding:11px 18px !important;
+    min-height:45px;
+  }
+}
