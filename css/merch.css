@@ -317,3 +317,115 @@
 @media (max-width:550px) {
   .merch-phone-row { grid-template-columns:minmax(0, 1fr); }
 }
+
+
+/* ===== BONUSOVÁ REKLAMA: 2 SAMOLEPKY ZDARMA ===== */
+.merch-bonus {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  width:min(1100px, 90%);
+  box-sizing:border-box;
+  margin:18px auto 28px;
+  padding:22px 26px;
+  overflow:hidden;
+  border:1px solid rgba(255,166,55,.48);
+  border-radius:18px;
+  background:linear-gradient(112deg, rgba(255,140,0,.2), #202020 58%, rgba(255,140,0,.1));
+  box-shadow:0 12px 34px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06);
+  text-align:left;
+}
+.merch-bonus::after {
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  right:65px;
+  top:-155px;
+  border:1px solid rgba(255,177,59,.18);
+  border-radius:50%;
+  pointer-events:none;
+}
+.merch-bonus-icon {
+  display:grid;
+  flex:0 0 58px;
+  width:58px;
+  height:58px;
+  place-items:center;
+  border:1px solid rgba(255,177,59,.42);
+  border-radius:16px;
+  background:rgba(255,140,0,.16);
+  font-size:30px;
+}
+.merch-bonus-copy { min-width:0; flex:1; }
+.merch-bonus-kicker {
+  display:block;
+  margin-bottom:5px;
+  color:#ffc16d;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.3px;
+}
+.merch-bonus-copy h2 {
+  margin:0 0 5px;
+  color:#fff;
+  font-size:clamp(22px, 3vw, 31px);
+  line-height:1.15;
+  font-weight:900;
+}
+.merch-bonus-copy h2 strong { color:#ffad33; }
+.merch-bonus-copy p {
+  margin:0;
+  color:#d5d5d5;
+  font-size:14px;
+  line-height:1.55;
+}
+.merch-bonus-copy p b { color:#fff; }
+.merch-bonus-stamp {
+  display:flex;
+  flex:0 0 78px;
+  width:78px;
+  height:78px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:2px dashed rgba(255,177,59,.7);
+  border-radius:50%;
+  color:#ffc16d;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.8px;
+  transform:rotate(8deg);
+}
+.merch-bonus-stamp b { color:#fff; font-size:27px; line-height:1.1; }
+.merch-bonus-inline {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+  padding:11px 13px;
+  border:1px solid rgba(255,166,55,.38);
+  border-radius:11px;
+  background:rgba(255,140,0,.1);
+  color:#ffd08a;
+  font-size:14px;
+  line-height:1.4;
+}
+.merch-bonus-inline span { font-size:19px; }
+.merch-bonus-inline strong { color:#ffc16d; }
+@media (max-width:550px) {
+  .merch-bonus {
+    gap:12px;
+    width:calc(100% - 28px);
+    margin:10px auto 24px;
+    padding:17px 15px;
+  }
+  .merch-bonus-icon { flex-basis:44px; width:44px; height:44px; border-radius:12px; font-size:23px; }
+  .merch-bonus-kicker { font-size:9px; letter-spacing:.8px; }
+  .merch-bonus-copy h2 { font-size:21px; }
+  .merch-bonus-copy p { font-size:12px; }
+  .merch-bonus-stamp { flex-basis:54px; width:54px; height:54px; font-size:8px; }
+  .merch-bonus-stamp b { font-size:21px; }
+  .merch-bonus-inline { align-items:flex-start; font-size:13px; }
+}
