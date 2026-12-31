@@ -335,3 +335,81 @@ main a[href*="subscribe"]:focus-visible {
     min-height:45px;
   }
 }
+
+
+/* Keep YouTube's orange subscribe CTA; make its card feel intentionally filled. */
+.youtube-card:not(.latest-video-card) {
+  display:flex !important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100%;
+  padding:48px 42px !important;
+  text-align:center;
+}
+.youtube-card:not(.latest-video-card) h3 {
+  margin:0 0 18px !important;
+  font-size:36px !important;
+  color:#ff3355 !important;
+}
+.youtube-card:not(.latest-video-card) p {
+  max-width:560px;
+  margin:0 auto 34px !important;
+  font-size:17px;
+  line-height:1.85;
+}
+.youtube-card:not(.latest-video-card) > a:not(.latest-video-link) {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-width:190px;
+  min-height:60px;
+  padding:18px 38px !important;
+  border:0 !important;
+  border-radius:14px !important;
+  background:linear-gradient(135deg,#ff9a1a 0%,#ff8a00 48%,#e67700 100%) !important;
+  color:#fff !important;
+  box-shadow:0 4px 0 #c45f00,0 13px 30px rgba(255,138,0,.3) !important;
+  font-size:17px;
+  font-weight:800;
+  text-decoration:none !important;
+  transition:transform .35s ease, box-shadow .35s ease, filter .35s ease !important;
+}
+.youtube-card:not(.latest-video-card) > a:not(.latest-video-link) .cta-icon {
+  width:22px !important;
+  height:22px !important;
+  min-width:22px;
+  max-width:22px !important;
+  flex:0 0 22px;
+  filter:none !important;
+}
+.youtube-card:not(.latest-video-card) > a:not(.latest-video-link)::before {
+  content:none !important;
+  display:none !important;
+}
+.youtube-card:not(.latest-video-card) > a:not(.latest-video-link):hover {
+  background:linear-gradient(135deg,#ffad33 0%,#ff920f 52%,#f08000 100%) !important;
+  color:#fff !important;
+  box-shadow:0 7px 0 #c45f00,0 20px 38px rgba(255,138,0,.42) !important;
+  transform:translateY(-4px) !important;
+  filter:brightness(1.04);
+}
+.youtube-card:not(.latest-video-card) > a:not(.latest-video-link):active {
+  transform:translateY(2px) scale(.98) !important;
+  box-shadow:0 1px 0 #c45f00,0 7px 16px rgba(255,138,0,.24) !important;
+  transition-duration:.1s !important;
+}
+@media (max-width:550px) {
+  .youtube-card:not(.latest-video-card) {
+    padding:34px 22px !important;
+  }
+  .youtube-card:not(.latest-video-card) h3 {
+    font-size:30px !important;
+  }
+  .youtube-card:not(.latest-video-card) > a:not(.latest-video-link) {
+    min-width:175px;
+    min-height:54px;
+    padding:15px 28px !important;
+  }
+}
