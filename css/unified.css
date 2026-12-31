@@ -413,3 +413,62 @@ main a[href*="subscribe"]:focus-visible {
     padding:15px 28px !important;
   }
 }
+
+
+/* ===== KICK SECTION: all three action buttons use one identical style ===== */
+.kick-grid .kick-card > a,
+.kick-grid .kick-card > a[href*="subscribe"]:not(#_) {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:220px;
+  min-width:172px;
+  min-height:52px;
+  padding:13px 20px !important;
+  border-radius:14px !important;
+  background:#141414 !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.24) !important;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.2;
+  text-decoration:none !important;
+  transform:translateY(0);
+  filter:none !important;
+  transition:transform .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease !important;
+}
+.kick-grid .kick-card > a .cta-icon {
+  display:block;
+  width:20px !important;
+  height:20px !important;
+  min-width:20px;
+  max-width:20px !important;
+  flex:0 0 20px;
+  object-fit:contain;
+  filter:none !important;
+}
+.kick-grid .kick-card > a::before { content:none !important; display:none !important; }
+.kick-grid .kick-card > a:hover,
+.kick-grid .kick-card > a[href*="subscribe"]:not(#_):hover {
+  background:#1b1b1b !important;
+  color:#fff !important;
+  border-color:#ff8a00 !important;
+  box-shadow:0 10px 24px rgba(255,138,0,.2) !important;
+  transform:translateY(-3px) !important;
+  filter:none !important;
+}
+.kick-grid .kick-card > a:active,
+.kick-grid .kick-card > a[href*="subscribe"]:not(#_):active {
+  transform:translateY(1px) scale(.98) !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.25) !important;
+}
+.kick-grid .kick-card > a:focus-visible {
+  outline:2px solid #ffad33 !important;
+  outline-offset:3px;
+}
