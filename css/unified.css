@@ -147,3 +147,85 @@ section.panel { width:min(860px,90%) !important; max-width:860px !important; mar
 .theme-kick .copy-product img[src$="info.svg"] { filter:brightness(0); }
 .latest-video-card > h3:first-child:not(#_) { padding-top:28px; }
 [class*="theme-"] :focus-visible { outline-color:var(--accent) !important; }
+
+
+/* ===== CTA BUTTONS: match social outline + orange primary button ===== */
+.youtube-card > a:not(.latest-video-link):not(#_),
+.kick-card > a:not([href*="subscribe"]):not(#_) {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:50px;
+  padding:14px 22px !important;
+  border-radius:13px !important;
+  background:#161616 !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:0 7px 20px rgba(0,0,0,.22) !important;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.2;
+  text-decoration:none !important;
+  transform:translateY(0);
+  transition:transform .35s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease, filter .35s ease !important;
+}
+.kick-card > a[href*="subscribe"]:not(#_),
+.youtube-card > a:not(.latest-video-link):not(#_) {
+  /* Primary actions use the raised orange treatment from the Optimizer download CTA. */
+  background:linear-gradient(135deg,#ff9a1a 0%,#ff8a00 48%,#e67700 100%) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 4px 0 #c45f00,0 13px 30px rgba(255,138,0,.3) !important;
+}
+.cta-icon {
+  display:block;
+  width:20px !important;
+  height:20px !important;
+  min-width:20px;
+  max-width:20px !important;
+  object-fit:contain;
+  flex:0 0 20px;
+}
+.kick-card > a[href*="subscribe"] .cta-icon,
+.youtube-card > a:not(.latest-video-link) .cta-icon {
+  filter:brightness(0) invert(1);
+}
+.youtube-card > a:not(.latest-video-link)::before,
+.kick-card > a::before { content:none !important; display:none !important; }
+
+.kick-card > a:not([href*="subscribe"]):not(#_):hover {
+  background:#1b1b1b !important;
+  color:#fff !important;
+  border-color:#ff8a00 !important;
+  box-shadow:0 12px 28px rgba(255,138,0,.2) !important;
+  transform:translateY(-4px) !important;
+}
+.kick-card > a[href*="subscribe"]:not(#_):hover,
+.youtube-card > a:not(.latest-video-link):not(#_):hover {
+  background:linear-gradient(135deg,#ffad33 0%,#ff920f 52%,#f08000 100%) !important;
+  color:#fff !important;
+  box-shadow:0 7px 0 #c45f00,0 20px 38px rgba(255,138,0,.42) !important;
+  transform:translateY(-4px) !important;
+  filter:brightness(1.04);
+}
+.kick-card > a:active,
+.youtube-card > a:not(.latest-video-link):active {
+  transform:translateY(2px) scale(.98) !important;
+  box-shadow:0 1px 0 #c45f00,0 7px 16px rgba(255,138,0,.24) !important;
+  transition-duration:.1s !important;
+}
+.kick-card > a:focus-visible,
+.youtube-card > a:not(.latest-video-link):focus-visible {
+  outline:2px solid #ffad33 !important;
+  outline-offset:3px;
+}
+@media (max-width:550px) {
+  .kick-card > a,
+  .youtube-card > a:not(.latest-video-link) {
+    padding:13px 19px !important;
+    min-height:46px;
+  }
+}
