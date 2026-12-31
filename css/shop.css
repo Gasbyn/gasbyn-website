@@ -489,3 +489,17 @@ line-height:1.45;
 @media (max-width:550px) {
 .product-promo { padding:9px 10px; font-size:12px; }
 }
+
+
+/* Kick Shop: hlavní identita Gasbyn orange, zelená jen jako drobný Kick akcent. */
+main.theme-kick { --accent:#ff8a00; --accent-2:#ffad33; --accent-rgb:255,138,0; --on-accent:#171717; }
+main.theme-kick .product-status { color:#ffad33; }
+main.theme-kick .product-card::before { background:linear-gradient(90deg,#ff8a00 0%,#ffad33 78%,#53fc18 100%); }
+main.theme-kick .shop-hero h1 { color:#ff8a00; }
+main.theme-kick a:not(.copy-product) { color:#ffad33; }
+main.theme-kick .shop-info { background:rgba(255,138,0,.09); border-color:rgba(255,138,0,.3); }
+main.theme-kick .shop-info:hover { background:rgba(255,138,0,.13); }
+main.theme-kick .product-card:hover { border-color:rgba(255,138,0,.4); }
+main.theme-kick .copy-product { background:#ff8a00; color:#171717 !important; }
+main.theme-kick .copy-product:hover { background:#ffad33; }
+main.theme-kick .product-promo { border-color:rgba(255,138,0,.4); background:linear-gradient(110deg,rgba(255,138,0,.18),rgba(83,252,24,.035)); color:#ffd08a; }
