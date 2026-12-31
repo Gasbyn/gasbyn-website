@@ -301,3 +301,17 @@ transform: translateY(-8px) scale(1.03);
 .secret-card .tag {
 color:#ff9d00;
 }
+
+
+/* Kick příkazy: oranžová Gasbyn jako hlavní barva, Kick zelená pouze decentně. */
+main.theme-kick { --accent:#ff8a00; --accent-2:#ffad33; --accent-rgb:255,138,0; --on-accent:#171717; }
+main.theme-kick .page-hero h1 { color:#ff8a00; }
+main.theme-kick .command-card::before { background:linear-gradient(90deg,#ff8a00 0%,#ffad33 82%,#53fc18 100%); }
+main.theme-kick .command-card h3, main.theme-kick .stat span { color:#ffad33; }
+main.theme-kick .command-card:hover { box-shadow:0 20px 45px rgba(255,138,0,.18); }
+main.theme-kick .category.active, main.theme-kick .category:hover { background:#ff8a00; color:#171717; }
+main.theme-kick .copy { background:#ff8a00; color:#171717; }
+main.theme-kick .copy:hover { background:#ffad33; box-shadow:0 10px 25px rgba(255,138,0,.3); }
+main.theme-kick #search:focus { box-shadow:0 0 0 3px rgba(255,138,0,.3); }
+main.theme-kick #toast { background:#ff8a00; color:#171717; box-shadow:0 12px 40px rgba(255,138,0,.25); }
+main.theme-kick .favorite { border:1px solid rgba(255,138,0,.35); }
