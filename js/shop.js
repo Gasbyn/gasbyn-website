@@ -7,7 +7,8 @@ const products = [
 
     {
         name: "Merch: Tričko Gasbyn 1",
-        description: "Oversized tričko GASBYN 59. Dostupné pouze ve velikosti M, omezená první várka.",
+        description: "Oversized tričko GASBYN 59. Ke každému tričku dostaneš 2 samolepky ZDARMA. Dostupné pouze ve velikosti M.",
+        promo: "2 samolepky ZDARMA ke každému tričku",
         status: "Cena: 345 000 Granulek",
         image: "assets/images/merch-model-front.webp",
         imagePosition: "center 30%",
@@ -24,9 +25,10 @@ const products = [
             ["Střih", "Moderní oversized"],
             ["Barva", "Černá"],
             ["Velikost", "Pouze M (model má 175 cm)"],
-            ["Skladem", "8 ks, omezená první várka"]
+            ["Skladem", "8 ks, omezená první várka"],
+            ["Bonus", "2 samolepky zdarma ke každému tričku"]
         ],
-        rules: ["Po nákupu mi napiš soukromou zprávu, domluvíme doručení."],
+        rules: ["Ke každému tričku dostaneš 2 samolepky zdarma.", "Po nákupu mi napiš soukromou zprávu, domluvíme doručení."],
         code: "!buy merch"
     },
 
@@ -144,6 +146,7 @@ function displayProducts() {
             </div>
             <div class="product-content">
                 <span class="product-status">${product.locked ? "🔒 Neaktivní" : product.status}</span>
+                ${product.promo ? `<div class="product-promo">${product.promo}</div>` : ""}
                 <h2>${product.name}</h2>
                 <p class="product-short">${product.description}</p>
                 <button class="copy-product" type="button" aria-haspopup="dialog">
@@ -198,6 +201,7 @@ function openProduct(product, ratio) {
                 <span class="product-status">${product.locked ? "🔒 Neaktivní" : product.status}</span>
                 <h2 id="modalTitle">${product.name}</h2>
                 <p>${product.description}</p>
+                ${product.promo ? `<div class="product-promo modal-product-promo">${product.promo}</div>` : ""}
                 ${product.details ? `<ul class="modal-details">${product.details.map(([label, value]) => `<li><span>${label}</span><b>${value}</b></li>`).join("")}</ul>` : ""}
                 <h3>Pravidla</h3>
                 <ul class="modal-rules">${rules.map(rule => `<li>${rule}</li>`).join("")}</ul>
