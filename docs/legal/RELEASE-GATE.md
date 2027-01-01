@@ -10,8 +10,8 @@ Repozitář: `Gasbyn/gasbyn-website`
 - Přímé požadavky návštěvníkova prohlížeče na Kick API a GitHub Releases API byly odstraněny; údaje o počtech a vydání se čtou z `data.json`.
 - Externí přehrávač Kick se načítá až po samostatném zaškrtnutí souhlasu a kliknutí.
 - Skripty Google AdSense byly vypnuty. Google Analytics nebyl v kontrolovaném kódu nalezen.
-- Externí Google Fonts byly odstraněny a stránka používá systémové písmo.
-- Objednávkový formulář merche byl odstraněn. Web nyní nepřijímá nové objednávkové osobní údaje.
+- Původní Poppins font je zachován. Google AdSense skripty byly odstraněny; jiné funkce webu zůstávají.
+- Objednávkový formulář merche je zachován: umí odeslat nezávaznou objednávku přes FormSubmit, včetně volby počtu kusů, výpočtu orientační ceny a kontaktních/doručovacích údajů. Konečnou cenu a dostupnost je nutné potvrdit ručně před platbou.
 - Karty položek Kick Shopu mají samostatné tlačítko pro otevření detailu, ovladatelné klávesnicí.
 - Přidán odkaz pro přeskočení navigace, viditelný fokus a oprava pravidel pro `prefers-reduced-motion`.
 - V prohlédnutých stránkách nebyly nalezeny zákaznické recenze ani falešná hodnocení.
@@ -31,7 +31,7 @@ Repozitář: `Gasbyn/gasbyn-website`
 - [ ] Ověřit právní způsobilost a oprávnění osoby, která bude prodej provozovat.
 - [ ] Doplnit skutečné obchodní podmínky: objednávka, uzavření smlouvy, platba, doprava, dodání, reklamace, vady, odstoupení, vrácení peněz a mimosoudní řešení sporů.
 - [ ] Dokončit oznámení o ochraně osobních údajů včetně správce, právních titulů, příjemců, přenosů mimo EHP a dob uchování.
-- [ ] Před obnovením formuláře ověřit FormSubmit nebo zvolit vhodnějšího zpracovatele a aktualizovat informace pro zákazníky.
+- [ ] Ověřit aktuální podmínky a dobu uchování služby FormSubmit a aktualizovat informace pro zákazníky.
 - [ ] Dokončit licenční registr obrázků a získat potřebné souhlasy k fotografiím/modelům.
 - [ ] Pokud se obnoví AdSense, nejdřív nastavit Googlem certifikovanou CMP s IAB TCF a otestovat blokaci před souhlasem i odmítnutí.
 - [ ] Otestovat web na mobilu, klávesnicí a čtečkou obrazovky; ručně zkontrolovat kontrast, formuláře a dynamické dialogy.
