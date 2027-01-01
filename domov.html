@@ -126,8 +126,9 @@ Instagram
 <div class="kick-live-head">
 <h3>Přehrávač Kick</h3>
 </div>
-<p id="kickPlayerNotice">Přehrávač se nepřipojuje automaticky. Kliknutím níže načteš obsah služby Kick; Kick při tom může zpracovat technické údaje a použít vlastní cookies podle svých zásad.</p>
-<button class="copy-product" type="button" id="loadKickPlayer">Načíst přehrávač Kick</button>
+<p id="kickPlayerNotice">Přehrávač se nepřipojuje automaticky. Jeho načtením předáš technické údaje službě Kick, která může použít vlastní cookies podle svých zásad.</p>
+<label class="kick-player-consent"><input type="checkbox" id="kickPlayerConsent"> <span>Souhlasím s načtením externího přehrávače Kick.</span></label>
+<button class="copy-product" type="button" id="loadKickPlayer" disabled>Načíst přehrávač Kick</button>
 <div class="kick-live-frame">
 <iframe id="kickLiveFrame" title="Přehrávač Kick – stream Gasbyn" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" loading="lazy" hidden></iframe>
 </div>
