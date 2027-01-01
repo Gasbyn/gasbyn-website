@@ -130,11 +130,11 @@ section.panel { width:min(860px,90%) !important; max-width:860px !important; mar
 
 /* ===== BARVY PODLE SLUŽBY =====
    Výchozí je oranžová Gasbyn. Třída theme-* přebarví stránku, sekci nebo kartu. */
-:root, .theme-gasbyn { --accent:#ff8c00; --accent-2:#ff9d00; --accent-rgb:255,140,0; --on-accent:#fff; }
+:root, .theme-gasbyn { --accent:#ff8c00; --accent-2:#ff9d00; --accent-rgb:255,140,0; --on-accent:#171717; }
 .theme-kick { --accent:#53fc18; --accent-2:#6dff38; --accent-rgb:83,252,24; --on-accent:#0a0a0a; }
-.theme-yt { --accent:#ff0033; --accent-2:#ff3355; --accent-rgb:255,0,51; --on-accent:#fff; }
+.theme-yt { --accent:#ff0033; --accent-2:#ff3355; --accent-rgb:255,0,51; --on-accent:#171717; }
 .theme-discord { --accent:#5865f2; --accent-2:#7b86ff; --accent-rgb:88,101,242; --on-accent:#fff; }
-.theme-instagram { --accent:#e1306c; --accent-2:#f25a8d; --accent-rgb:225,48,108; --on-accent:#fff; }
+.theme-instagram { --accent:#c2185b; --accent-2:#ad1457; --accent-rgb:194,24,91; --on-accent:#fff; }
 .theme-tiktok { --accent:#25f4ee; --accent-2:#6ffaf6; --accent-rgb:37,244,238; --on-accent:#0a0a0a; }
 
 [class*="theme-"] .page-hero h1:not(#_), [class*="theme-"] .shop-hero h1:not(#_),
