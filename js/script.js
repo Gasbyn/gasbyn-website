@@ -129,61 +129,26 @@ async function loadHomeData() {
 const OPTIMIZER_FALLBACK_URL =
     "https://github.com/Gasbyn/GasbynOptimizer/releases/latest";
 
-// Nejnovější vydání přímo z GitHubu: tlačítko je aktuální hned po vydání nové verze.
-async function fetchLatestRelease() {
-    const response = await fetch("https://api.github.com/repos/Gasbyn/GasbynOptimizer/releases/latest", {
-        headers: { Accept: "application/vnd.github+json" },
-        cache: "no-store"
-    });
-    if (!response.ok) {
-        throw new Error("GitHub unavailable");
-    }
-    const release = await response.json();
-    const assets = release.assets || [];
-    const setup = assets.find(a => /setup.*\.exe$/i.test(a.name));
-    if (!setup) {
-        throw new Error("No installer");
-    }
-    const sums = assets.find(a => a.name === "SHA256SUMS.txt");
-    return {
-        version: release.tag_name,
-        downloadUrl: setup.browser_download_url,
-        size: setup.size,
-        sumsUrl: sums ? sums.browser_download_url : null
-    };
-}
-
-// Záloha, když GitHub API neodpoví (třeba při překročení limitu): data.json ze stejného webu.
+// Verzi načítáme z místního data.json, který aktualizuje GitHub Actions.
+// Prohlížeč návštěvníka proto nemusí volat GitHub API.
 async function fetchStoredRelease() {
-    const response = await fetch("data.json?cache=" + Date.now(), {
-        cache: "no-store"
-    });
-    if (!response.ok) {
-        throw new Error("Data unavailable");
-    }
+    const response = await fetch("data.json?cache=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Data unavailable");
     const data = await response.json();
     const opt = data.optimizer || {};
-    if (!opt.downloadUrl) {
-        throw new Error("No stored release");
-    }
+    if (!opt.downloadUrl) throw new Error("No stored release");
     return opt;
 }
 
 async function loadOptimizerDownload() {
     const downloadBtn = document.getElementById("optimizerDownload");
-    if (!downloadBtn) {
-        return;
-    }
+    if (!downloadBtn) return;
 
     let release = null;
     try {
-        release = await fetchLatestRelease();
+        release = await fetchStoredRelease();
     } catch (error) {
-        try {
-            release = await fetchStoredRelease();
-        } catch (fallbackError) {
-            release = null;
-        }
+        release = null;
     }
 
     downloadBtn.href = release ? release.downloadUrl : OPTIMIZER_FALLBACK_URL;
@@ -195,68 +160,30 @@ async function loadOptimizerDownload() {
     }
 
     const sums = document.getElementById("optimizerSums");
-    if (sums && release && release.sumsUrl) {
-        sums.href = release.sumsUrl;
-    }
+    if (sums && release && release.sumsUrl) sums.href = release.sumsUrl;
 }
 
-
-
-async function loadKickLive() {
-    const followersEl = document.getElementById("kickFollowers");
-    const liveBox = document.getElementById("kickLive");
+// Externí přehrávač Kick se nenačítá automaticky.
+// Návštěvník jej otevře až po výslovném kliknutí na tlačítko.
+function setupKickPlayer() {
+    const button = document.getElementById("loadKickPlayer");
     const frame = document.getElementById("kickLiveFrame");
-    const titleEl = document.getElementById("kickLiveTitle");
-    if (!followersEl && !liveBox) {
-        return;
-    }
+    const notice = document.getElementById("kickPlayerNotice");
+    if (!button || !frame) return;
 
-    try {
-        const response = await fetch("https://kick.com/api/v2/channels/gasbyn", {
-            cache: "no-store",
-            headers: { "Accept": "application/json" }
-        });
-        if (!response.ok) {
-            throw new Error("Kick unavailable");
-        }
-        const channel = await response.json();
-
-        if (followersEl && channel.followers_count != null) {
-            window.kickFollowersFromApi = true;
-            followersEl.textContent = formatRoundedCount(channel.followers_count);
-        }
-
-        const live = channel.livestream;
-        const isLive = !!live && live.is_live !== false;
-        if (!liveBox) {
-            return;
-        }
-        if (isLive) {
-            liveBox.hidden = false;
-            liveBox.classList.add("is-on");
-            if (titleEl) {
-                titleEl.textContent = live.session_title || "Stream běží";
-            }
-            if (frame && !frame.getAttribute("src")) {
-                frame.src = "https://player.kick.com/gasbyn";
-            }
-        } else {
-            liveBox.hidden = true;
-            liveBox.classList.remove("is-on");
-            if (frame) {
-                frame.removeAttribute("src");
-            }
-        }
-    } catch (error) {
-        // Kick API z prohlížeče nevyšlo, zůstane číslo z data.json.
-    }
+    button.addEventListener("click", () => {
+        frame.src = "https://player.kick.com/gasbyn";
+        frame.hidden = false;
+        button.hidden = true;
+        if (notice) notice.hidden = true;
+    }, { once: true });
 }
+
+setupKickPlayer();
 
 loadHomeData();
-loadKickLive();
 loadOptimizerDownload();
 setInterval(loadHomeData, 6 * 60 * 60 * 1000);
-setInterval(loadKickLive, 5 * 60 * 1000);
 setInterval(loadOptimizerDownload, 6 * 60 * 60 * 1000);
 
 
