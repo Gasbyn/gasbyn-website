@@ -9,11 +9,7 @@
 <link rel="stylesheet" href="css/icons.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/responsive.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5998811646625855"
-     crossorigin="anonymous"></script>
+
 <script src="js/favicon.js"></script>
 <link rel="stylesheet" href="css/unified.css">
 <meta name="keywords" content="Gasbyn, gasbyn59, streamer, český streamer, Fortnite, Kick, YouTube, Discord">
@@ -29,8 +25,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Gasbyn", "url": "https://gasbyn.github.io/gasbyn-website/", "inLanguage": "cs"}, {"@type": "Person", "name": "Gasbyn", "alternateName": "gasbyn59", "url": "https://gasbyn.github.io/gasbyn-website/domov.html", "image": "https://gasbyn.github.io/gasbyn-website/assets/images/Skillet.png", "sameAs": ["https://www.youtube.com/@Gasbyn", "https://kick.com/Gasbyn", "https://www.instagram.com/gasbyn59/", "https://www.tiktok.com/@gasbyn"]}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Přeskočit na hlavní obsah</a>
 <header>
-<nav class="navbar">
+<nav class="navbar" aria-label="Hlavní navigace">
 <a href="domov.html" class="logo">GASBYN</a>
 <ul class="nav-links">
 <li><a href="domov.html">Domov</a></li>
@@ -43,7 +40,7 @@
 </nav>
 </header>
 
-<main>
+<main id="main-content">
 <section class="hero">
 <div class="container">
 <div class="hero-content">
@@ -125,20 +122,21 @@ Instagram
 <div class="kick-card reveal delay-2"><h3>Podpoř mě Subem</h3><p>Subem mě podpoříš a získáš výhody přímo na streamu.</p><a href="https://kick.com/gasbyn/subscribe" target="_blank" rel="noopener"><img class="cta-icon" src="assets/icons/cart-kick.svg" alt="">Koupit Sub</a></div>
 <div class="kick-card reveal delay-3"><h3>Připoj se do chatu</h3><p>Piš do chatu, sbírej body a zapoj se do soutěží během LIVE.</p><a href="https://kick.com/Gasbyn" target="_blank" rel="noopener"><img class="cta-icon" src="assets/icons/chat-orange.svg" alt="">Otevřít Chat</a></div>
 </div>
-<div class="kick-live" id="kickLive" hidden>
+<div class="kick-live" id="kickLive">
 <div class="kick-live-head">
-<span class="kick-live-badge">LIVE</span>
-<h3 id="kickLiveTitle">Stream běží</h3>
+<h3>Přehrávač Kick</h3>
 </div>
+<p id="kickPlayerNotice">Přehrávač se nepřipojuje automaticky. Kliknutím níže načteš obsah služby Kick; Kick při tom může zpracovat technické údaje a použít vlastní cookies podle svých zásad.</p>
+<button class="copy-product" type="button" id="loadKickPlayer">Načíst přehrávač Kick</button>
 <div class="kick-live-frame">
-<iframe id="kickLiveFrame" title="Kick stream Gasbyn" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe id="kickLiveFrame" title="Přehrávač Kick – stream Gasbyn" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" loading="lazy" hidden></iframe>
 </div>
 </div>
 </section>
 </main>
 
 <footer class="site-footer">
-<p>© Gasbyn · <a href="privacy.html">Ochrana soukromí</a> · <a href="contact.html">Kontakt</a></p>
+<p>© Gasbyn · <a href="privacy.html">Ochrana soukromí</a> · <a href="cookies.html">Cookies</a> · <a href="obchodni-podminky.html">Prodej merche</a> · <a href="contact.html">Kontakt</a></p>
 </footer>
 
 <script src="js/script.js"></script>
