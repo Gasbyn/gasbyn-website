@@ -113,7 +113,7 @@ transform:translateY(-2px);
 
 .contact-button {
 background:var(--orange);
-color:var(--white);
+color:var(--on-accent,#171717);
 text-decoration:none;
 padding:10px 18px;
 border-radius:10px;
@@ -213,7 +213,7 @@ animation: heroIn 1.35s var(--ease-out) .7s both;
 .hero-buttons a {
 text-decoration:none;
 font-weight:600;
-color:var(--white);
+color:var(--on-accent,#171717);
 background:var(--orange);
 padding:18px 40px;
 border-radius:12px;
