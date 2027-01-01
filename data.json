@@ -1,17 +1,17 @@
 {
   "youtube": {
-    "subscribers": 2500,
+    "subscribers": 2510,
     "latestVideo": {
       "id": "eNty4C4Xt3Q",
       "title": "Vyhrál jsem Fortnite JEN s šedýma zbraněma!🔥",
       "thumbnail": "https://i.ytimg.com/vi/eNty4C4Xt3Q/maxresdefault.jpg"
     },
-    "updatedAt": "2027-01-01T06:43:44.400335+00:00",
+    "updatedAt": "2027-01-01T19:46:29.551486+00:00",
     "latestVideoUpdatedAt": "2027-01-01T14:15:52.638391+00:00"
   },
   "kick": {
-    "followers": 1131,
-    "updatedAt": "2027-01-01T06:43:44.400335+00:00"
+    "followers": 1136,
+    "updatedAt": "2027-01-01T19:46:29.551486+00:00"
   },
   "optimizer": {
     "version": "v2.0.0.253",
