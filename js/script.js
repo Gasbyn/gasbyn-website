@@ -168,9 +168,11 @@ async function loadOptimizerDownload() {
 function setupKickPlayer() {
     const consent = document.getElementById("kickPlayerConsent");
     const button = document.getElementById("loadKickPlayer");
+    const disconnect = document.getElementById("unloadKickPlayer");
     const frame = document.getElementById("kickLiveFrame");
     const notice = document.getElementById("kickPlayerNotice");
-    if (!button || !frame || !consent) return;
+    const consentLabel = document.querySelector(".kick-player-consent");
+    if (!button || !frame || !consent || !disconnect) return;
 
     button.disabled = !consent.checked;
     consent.addEventListener("change", () => {
@@ -182,8 +184,21 @@ function setupKickPlayer() {
         frame.hidden = false;
         button.hidden = true;
         consent.disabled = true;
+        if (consentLabel) consentLabel.hidden = true;
+        if (disconnect) disconnect.hidden = false;
         if (notice) notice.hidden = true;
-    }, { once: true });
+    });
+    disconnect.addEventListener("click", () => {
+        frame.removeAttribute("src");
+        frame.hidden = true;
+        disconnect.hidden = true;
+        button.hidden = false;
+        consent.disabled = false;
+        consent.checked = false;
+        button.disabled = true;
+        if (consentLabel) consentLabel.hidden = false;
+        if (notice) notice.hidden = false;
+    });
 }
 
 setupKickPlayer();
