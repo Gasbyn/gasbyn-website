@@ -166,15 +166,22 @@ async function loadOptimizerDownload() {
 // Externí přehrávač Kick se nenačítá automaticky.
 // Návštěvník jej otevře až po výslovném kliknutí na tlačítko.
 function setupKickPlayer() {
+    const consent = document.getElementById("kickPlayerConsent");
     const button = document.getElementById("loadKickPlayer");
     const frame = document.getElementById("kickLiveFrame");
     const notice = document.getElementById("kickPlayerNotice");
-    if (!button || !frame) return;
+    if (!button || !frame || !consent) return;
 
+    button.disabled = !consent.checked;
+    consent.addEventListener("change", () => {
+        button.disabled = !consent.checked;
+    });
     button.addEventListener("click", () => {
+        if (!consent.checked) return;
         frame.src = "https://player.kick.com/gasbyn";
         frame.hidden = false;
         button.hidden = true;
+        consent.disabled = true;
         if (notice) notice.hidden = true;
     }, { once: true });
 }
