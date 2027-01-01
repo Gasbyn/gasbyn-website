@@ -7,8 +7,8 @@ const products = [
 
     {
         name: "Merch: Tričko Gasbyn 1",
-        description: "Oversized tričko GASBYN 59. Ke každému tričku dostaneš 2 samolepky ZDARMA. Dostupné pouze ve velikosti M.",
-        promo: "2 samolepky ZDARMA ke každému tričku",
+        description: "Oversized tričko GASBYN 59. Ke každému tričku dostaneš 3 samolepky ZDARMA. Dostupné pouze ve velikosti M.",
+        promo: "3 samolepky ZDARMA ke každému tričku",
         status: "Cena: 345 000 Granulek",
         image: "assets/images/merch-model-front.webp",
         imagePosition: "center 30%",
@@ -26,9 +26,9 @@ const products = [
             ["Barva", "Černá"],
             ["Velikost", "Pouze M (model má 175 cm)"],
             ["Skladem", "8 ks, omezená první várka"],
-            ["Bonus", "2 samolepky zdarma ke každému tričku"]
+            ["Bonus", "3 samolepky zdarma ke každému tričku"]
         ],
-        rules: ["Ke každému tričku dostaneš 2 samolepky zdarma.", "Po nákupu mi napiš soukromou zprávu, domluvíme doručení."],
+        rules: ["Ke každému tričku dostaneš 3 samolepky zdarma.", "Po nákupu mi napiš soukromou zprávu, domluvíme doručení."],
         code: "!buy merch"
     },
 
@@ -134,7 +134,7 @@ function displayProducts() {
     shopGrid.innerHTML = "";
 
     products.forEach((product, index) => {
-        const card = document.createElement("div");
+        const card = document.createElement("article");
         card.className = product.locked ? "product-card is-locked" : "product-card";
         card.dataset.index = index;
 
@@ -149,8 +149,8 @@ function displayProducts() {
                 ${product.promo ? `<div class="product-promo">${product.promo}</div>` : ""}
                 <h2>${product.name}</h2>
                 <p class="product-short">${product.description}</p>
-                <button class="copy-product" type="button" aria-haspopup="dialog">
-                    ${INFO_ICON} Zobrazit info / Zkopírovat
+                <button class="copy-product product-details-button" type="button" aria-haspopup="dialog" aria-controls="shopProductDialog">
+                    ${INFO_ICON} Zobrazit podrobnosti
                 </button>
             </div>
         `;
@@ -161,6 +161,7 @@ function displayProducts() {
 
 const modal = document.createElement("dialog");
 modal.className = "shop-modal theme-kick";
+modal.id = "shopProductDialog";
 modal.setAttribute("aria-labelledby", "modalTitle");
 document.body.appendChild(modal);
 
@@ -230,7 +231,9 @@ displayProducts();
 modal.addEventListener("close", () => document.documentElement.classList.remove("modal-open"));
 
 shopGrid.addEventListener("click", (event) => {
-    const card = event.target.closest(".product-card");
+    const trigger = event.target.closest(".product-details-button");
+    if (!trigger) return;
+    const card = trigger.closest(".product-card");
     if (!card) return;
     const image = card.querySelector(".product-image img");
     openProduct(products[card.dataset.index], image.naturalWidth / image.naturalHeight || 1);
