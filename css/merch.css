@@ -319,7 +319,7 @@
 }
 
 
-/* ===== BONUSOVÁ REKLAMA: 2 SAMOLEPKY ZDARMA ===== */
+/* ===== BONUSOVÁ REKLAMA: 3 SAMOLEPKY ZDARMA ===== */
 .merch-bonus {
   position:relative;
   display:flex;
@@ -428,4 +428,35 @@
   .merch-bonus-stamp { flex-basis:54px; width:54px; height:54px; font-size:8px; }
   .merch-bonus-stamp b { font-size:21px; }
   .merch-bonus-inline { align-items:flex-start; font-size:13px; }
+}
+
+
+/* Oznámení o pozastavení prodeje */
+.merch-order-paused {
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(255,173,51,.55);
+  border-left: 4px solid #ffad33;
+  border-radius: 12px;
+  background: rgba(255,140,0,.08);
+  color: #e6e6e6;
+  text-align: left;
+  line-height: 1.65;
+}
+.merch-order-paused h3 {
+  margin: 0 0 8px;
+  color: #ffc16d;
+  font-size: 18px;
+}
+.merch-order-paused p {
+  margin: 8px 0 0;
+  color: #d3d3d3;
+  font-size: 14px;
+}
+.merch-order-paused a { color: #ffbd66; text-decoration: underline; }
+.merch-price-note {
+  margin: 4px 0 16px;
+  color: #bdbdbd;
+  font-size: 12px;
+  line-height: 1.5;
 }
