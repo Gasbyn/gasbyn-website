@@ -52,14 +52,14 @@
   <div class="merch-bonus-copy">
     <span class="merch-bonus-kicker">MALÝ DÁREK KE KAŽDÉMU TRIČKU</span>
     <h2>3 SAMOLEPKY <strong>ZDARMA!</strong></h2>
-    <p>Ke každému tričku Gasbyn přibalím <b>3 samolepky zdarma</b>. Objednáš-li více triček, dostaneš dvě samolepky ke každému kusu.</p>
+    <p>Ke každému tričku Gasbyn přibalím <b>3 samolepky zdarma</b>. Každé tričko má 3 samolepky zdarma.</p>
   </div>
-  <span class="merch-bonus-stamp" aria-label="Bonus plus dvě samolepky">BONUS <b>+2</b></span>
+  <span class="merch-bonus-stamp" aria-label="Bonus plus dvě samolepky">BONUS <b>+3</b></span>
 </section>
 
 <div class="shop-info">
 <strong class="shop-info-title"><img src="assets/icons/alert.svg" alt=""> Jak to funguje</strong>
-<p>Objednávka probíhá osobně přes e-mail, nejde o automatický e-shop. Tričko je dostupné pouze ve velikosti <b>M</b>. Po odeslání formuláře ti odpovím na zadaný e-mail, potvrdím dostupnost a pošlu platební údaje pro bankovní převod. <b>Platbu posílej až po mém potvrzení a obdržení platebních údajů.</b> Zásilku odešlu až po připsání platby a následně ti pošlu potvrzení o odeslání a údaje ke sledování zásilky.</p>
+<p>Nové objednávky jsou dočasně pozastavené. Neodesílej objednávku ani neposílej osobní údaje. Prodej bude obnoven až po doplnění právních údajů skutečného prodávajícího a zveřejnění ověřených obchodních podmínek.</p>
 </div>
 
 <section class="merch-product" aria-labelledby="product-title">
@@ -97,84 +97,11 @@
 </div>
 
 <div class="merch-stock" role="status"><strong><span id="stock-count">8</span> ks</strong> skladem – omezená první várka</div>
-<div class="merch-field merch-qty">
-<span>Počet kusů</span>
-<div class="qty">
-<button type="button" id="qty-minus" aria-label="Méně kusů">−</button>
-<output id="qty" aria-live="polite">1</output>
-<button type="button" id="qty-plus" aria-label="Více kusů">+</button>
+<div class="merch-order-paused" role="status" aria-live="polite">
+  <h3>Objednávky jsou dočasně pozastavené</h3>
+  <p>Momentálně nepřijímám nové objednávky a neshromažďuji objednávkové údaje. Nejprve musí být potvrzen skutečný prodávající, doplněny povinné údaje a zveřejněny obchodní podmínky včetně reklamací a vrácení zboží.</p>
+  <p>Dotazy k merchi můžeš poslat na <a href="mailto:gasbynspoluprace@seznam.cz">gasbynspoluprace@seznam.cz</a>. Zprávu neposílej s citlivými údaji.</p>
 </div>
-</div>
-
-<p class="merch-total">Celkem <strong id="total">569 Kč</strong> <span>včetně poštovného</span></p>
-
-<details class="merch-order" id="merch-order">
-<summary>Vyplnit objednávku</summary>
-<div class="merch-order-inner">
-<p class="merch-form-intro">Vyplň kontaktní údaje a výdejní místo Zásilkovny. Formulář odešle objednávku přímo mně; automatické potvrzení kupujícímu se neposílá. Jakmile objednávku zkontroluji, odpovím ti na zadaný e-mail s potvrzením dostupnosti a platebními údaji.</p>
-<form id="merch-order-form">
-<input type="hidden" name="_subject" id="order-subject" value="Objednávka merch Gasbyn">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_url" value="https://gasbyn.github.io/gasbyn-website/merch.html">
-<input type="hidden" name="_replyto" id="order-replyto" value="">
-<input type="hidden" name="Produkt" value="Oversized tričko GASBYN 59">
-<input type="hidden" name="Bonus" value="3 samolepky zdarma ke každému tričku">
-<input type="hidden" name="Počet samolepek zdarma" id="order-sticker-quantity" value="2">
-<input type="hidden" name="Velikost" value="M">
-<input type="hidden" name="Počet kusů" id="order-quantity" value="1">
-<input type="hidden" name="Cena za kus" value="480 Kč">
-<input type="hidden" name="Poštovné" value="89 Kč">
-<input type="hidden" name="Celkem" id="order-total" value="569 Kč">
-<div class="merch-form-fields">
-<label for="order-name">Jméno a příjmení
-<input id="order-name" name="Jméno a příjmení" type="text" autocomplete="name" minlength="2" maxlength="100" required>
-</label>
-<label for="order-email">E-mail
-<input id="order-email" name="E-mail zákazníka" type="email" autocomplete="email" maxlength="254" required>
-</label>
-<div class="merch-phone-field">
-<label for="order-phone-country">Předvolba</label>
-<div class="merch-phone-row">
-<select id="order-phone-country" aria-label="Stát telefonního čísla">
-<option value="+420" selected>🇨🇿 Česko (+420)</option>
-<option value="+421">🇸🇰 Slovensko (+421)</option>
-<option value="+49">🇩🇪 Německo (+49)</option>
-<option value="+48">🇵🇱 Polsko (+48)</option>
-<option value="+43">🇦🇹 Rakousko (+43)</option>
-<option value="+44">🇬🇧 Velká Británie (+44)</option>
-<option value="+1">🇺🇸 USA / Kanada (+1)</option>
-</select>
-<input id="order-phone-local" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Telefonní číslo" maxlength="20" required aria-label="Telefonní číslo bez mezinárodní předvolby">
-<input id="order-phone" name="phone" type="hidden">
-</div>
-</div>
-<label class="merch-field-wide" for="order-pickup">Výdejní místo Zásilkovny (název a město / adresa)
-<textarea id="order-pickup" name="Výdejní místo Zásilkovny" rows="3" maxlength="300" placeholder="Např. Zásilkovna – název pobočky, město" required></textarea>
-</label>
-</div>
-<label class="merch-consent">
-<input type="checkbox" name="Potvrzení o seznámení s ochranou soukromí" value="Potvrzeno" required>
-<span>Potvrzuji, že jsem se seznámil/a s informacemi o zpracování údajů v zásadách ochrany soukromí. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Ochrana soukromí</a>.</span>
-</label>
-<p class="merch-form-footnote"><b>Důležité:</b> Samotným odesláním formuláře ještě nevzniká potvrzení objednávky ani pokyn k platbě. Vyčkej na mou odpověď s potvrzením dostupnosti a platebními údaji. Zásilku odešlu až po připsání platby na účet.</p>
-<p class="merch-order-status" id="order-status" role="status" aria-live="polite" hidden></p>
-<button class="copy-product merch-submit" type="submit" id="order-submit">Odeslat objednávku</button>
-</form>
-</div>
-</details>
-<details class="merch-backup">
-<summary>Nefunguje odeslání? Objednej ručně</summary>
-<div class="merch-backup-inner">
-<p>Pokud se objednávka přes formulář nepodaří odeslat, můžeš mi údaje poslat přímo. Nejdřív klikni na „Zkopírovat údaje“ a potom je vlož do zprávy na jednom z těchto kontaktů:</p>
-<div class="merch-backup-links">
-<a href="mailto:gasbynspoluprace@seznam.cz?subject=Objednavka%20merch%20Gasbyn">E-mail: gasbynspoluprace@seznam.cz</a>
-<a href="https://www.instagram.com/gasbyn59/" target="_blank" rel="noopener noreferrer">Instagram: @gasbyn59</a>
-<span>Discord: @gasbyn</span>
-</div>
-<button class="merch-copy" type="button" id="order-copy">Zkopírovat údaje pro zprávu</button>
-<p class="merch-copy-hint">Zkopírované údaje vlož do e-mailu, Instagram DM nebo Discord DM a ručně odešli.</p>
-</div>
-</details>
 </div>
 </section>
 
